@@ -116,6 +116,17 @@ public class MainActivity extends Activity {
         }catch(Exception e){Toast.makeText(this,"نصب‌کننده اندروید باز نشد.",Toast.LENGTH_LONG).show();}
     }
     public class OpenAppBridge {
+        @JavascriptInterface public void openExternal(String url){
+            if(url==null||!url.startsWith("https://")){error("پیوند نامعتبر","فقط پیوند امن HTTPS باز می‌شود.");return;}
+            runOnUiThread(()->{
+                try{
+                    Intent intent=new Intent(Intent.ACTION_VIEW,Uri.parse(url));
+                    startActivity(intent);
+                }catch(Exception e){
+                    Toast.makeText(MainActivity.this,"برنامه‌ای برای باز کردن این پیوند پیدا نشد.",Toast.LENGTH_LONG).show();
+                }
+            });
+        }
         @JavascriptInterface public boolean isReady(){return downloadManager!=null;}
         @JavascriptInterface public void downloadAndInstall(String url,String name,String fileName){
             if(url==null||!url.startsWith("https://")){error("لینک ناامن","برای دریافت APK فقط لینک HTTPS پذیرفته می‌شود.");return;}
