@@ -548,7 +548,7 @@ function beginDownload(a){
   const url=dlUrl(a);
   clearInterval(dlTimer);
   DL_PROG={
-    id:a.i,app:a,name:a.n,rawUrl:url,fileName:`${a.p||a.i}.apk`,
+    id:a.i,app:a,name:a.n,_remoteId:a._remoteId||null,rawUrl:url,fileName:`${a.p||a.i}.apk`,
     mode:"native",pct:0,loaded:0,total:0,loadedBytes:0,totalBytes:0,
     rem:0,paused:false,done:false,blobUrl:null
   };
