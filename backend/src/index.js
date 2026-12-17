@@ -103,6 +103,15 @@ function parseRange(value, size) {
 }
 async function admin(request, env, path) {
   if (!isAdmin(request, env)) return fail("Unauthorized", 401);
+  if (path === "/api/v1/admin/analytics" && request.method === "GET") {
+    const ads = await env.DB.prepare("SELECT id,title,slot,impressions,clicks,CASE WHEN impressions>0 THEN ROUND(clicks*100.0/impressions,2) ELSE 0 END AS ctr FROM ads ORDER BY created_at DESC LIMIT 100").all();
+    const downloads = await env.DB.prepare("SELECT a.id,a.name,a.downloads,COUNT(d.id) AS downloads_30d FROM apps a LEFT JOIN download_events d ON d.app_id=a.id AND d.event_day>=date('now','-30 day') GROUP BY a.id ORDER BY downloads_30d DESC LIMIT 100").all();
+    return json({ ok: true, ads: ads.results || [], apps: downloads.results || [] });
+  }
+  if (path === "/api/v1/admin/ads" && request.method === "GET") {
+    const rows = await env.DB.prepare("SELECT * FROM ads ORDER BY created_at DESC LIMIT 100").all();
+    return json({ ok: true, ads: rows.results || [] });
+  }
   if (path === "/api/v1/admin/apps" && request.method === "POST") {
     const b = await request.json().catch(() => null);
     if (!b || !safeId(b.id) || !cleanText(b.name, 120) || !cleanText(b.category, 80)) return fail("id, name and category are required");
