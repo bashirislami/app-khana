@@ -21,6 +21,23 @@ jobs:
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
+      - name: Validate backend and embedded UI JavaScript
+        run: |
+          node --check backend/src/index.js
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("app/src/main/assets/index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script\\b[^>]*>([\\s\\S]*?)</script>", html, flags=re.I)
+          if not scripts:
+              raise SystemExit("No inline JavaScript found")
+          Path("/tmp/openapp-ui.js").write_text("\\n".join(scripts), encoding="utf-8")
+          PY
+          node --check /tmp/openapp-ui.js
+      - name: Validate D1 schema
+        run: |
+          sqlite3 /tmp/openapp-test.db < backend/migrations/0001_init.sql
+          sqlite3 /tmp/openapp-test.db ".tables"
       - name: Build debug APK
         run: gradle assembleDebug
       - name: Upload APK
