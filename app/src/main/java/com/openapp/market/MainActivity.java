@@ -121,7 +121,7 @@ public class MainActivity extends Activity {
             if(url==null||!url.startsWith("https://")){error("لینک ناامن","برای دریافت APK فقط لینک HTTPS پذیرفته می‌شود.");return;}
             runOnUiThread(()->enqueueDownload(url,name==null?"App download":name,fileName));
         }
-        @JavascriptInterface public void installLastApk(String f){runOnUiThread(()->installLastApk());}
+        @JavascriptInterface public void installLastApk(String f){runOnUiThread(()->MainActivity.this.installLastApk());}
         @JavascriptInterface public void pauseDownload(){runOnUiThread(()->pauseDownload());}
         @JavascriptInterface public void resumeDownload(){runOnUiThread(()->resumeDownload());}
         @JavascriptInterface public void cancelDownload(){runOnUiThread(()->cancelDownload());}
