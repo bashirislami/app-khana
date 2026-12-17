@@ -35,7 +35,7 @@ async function listApps(url, env) {
   if (type === "game") where.push("a.game = 1");
   if (type === "app") where.push("a.game = 0");
   if (featured === "1") where.push("a.featured = 1");
-  const sql = `SELECT a.*, v.version_name, v.version_code, v.size_bytes, v.id AS latest_version FROM apps a LEFT JOIN app_versions v ON v.id = (SELECT id FROM app_versions WHERE app_id = a.id AND status = 'published' ORDER BY version_code DESC LIMIT 1) WHERE ${where.join(" AND ")} ORDER BY a.featured DESC, a.downloads DESC, a.updated_at DESC LIMIT ?`;
+  const sql = `SELECT a.*, v.version_name, v.version_code, v.size_bytes, v.id AS latest_version FROM apps a JOIN app_versions v ON v.id = (SELECT id FROM app_versions WHERE app_id = a.id AND status = 'published' ORDER BY version_code DESC LIMIT 1) WHERE ${where.join(" AND ")} ORDER BY a.featured DESC, a.downloads DESC, a.updated_at DESC LIMIT ?`;
   const result = await env.DB.prepare(sql).bind(...args, limit).all();
   return json({ ok: true, apps: (result.results || []).map(appRecord) }, 200, { "cache-control": "public, max-age=60, stale-while-revalidate=300" });
 }
