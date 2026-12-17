@@ -460,7 +460,7 @@ function getAllRaw(){
 function getCatalog(){
   return getAllRaw().filter(x=>!HIDE_IDS.has(x.i)&&(!SAFE||isCleanText(x.n+x.x+x.d)));
 }
-function apiPath(path){return API_BASE.replace(/\\/+$/,"")+path}
+function apiPath(path){return API_BASE.replace(/\/+$/,"")+path}
 async function postApiEvent(type,id){
   if(!API_BASE||!id)return;
   try{await fetch(apiPath("/api/v1/events"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({type,id})})}catch{}
@@ -1057,7 +1057,7 @@ document.addEventListener("click",e=>{
     PM_PIN=np;saveState();toast("رمز جدید ذخیره شد ✓");$("#newPinInp").value="";
   }
   else if(e.target.id==="saveApiBaseBtn"){
-    API_BASE=($("#apiBaseInp").value||"").trim().replace(/\\/+$/,"");
+    API_BASE=($("#apiBaseInp").value||"").trim().replace(/\/+$/,"");
     localStorage.setItem("apphouse_api",API_BASE);
     REMOTE_APPS=[];REMOTE_ADS=[];
     if(API_BASE){toast("اتصال سرور ذخیره شد؛ همگام‌سازی آغاز شد");syncMarketplace()}else{toast("اتصال سرور پاک شد");render()}
