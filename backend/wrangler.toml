@@ -1,0 +1,16 @@
+name = "openapp-api"
+main = "src/index.js"
+compatibility_date = "2026-12-17"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "openapp-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "APKS"
+bucket_name = "openapp-apks"
+
+[vars]
+EVENT_SALT = "replace-this-with-a-random-secret"
