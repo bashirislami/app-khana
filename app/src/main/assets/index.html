@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131314" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Open App | فروشگاه برنامه‌ها">
+<title>Open App | فروشگاه برنامه‌ها</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='r' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322D3EE'/%3E%3Cstop offset='.5' stop-color='%232563EB'/%3E%3Cstop offset='1' stop-color='%2306B6D4'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338BDF8'/%3E%3Cstop offset='1' stop-color='%230369A1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='%23020817'/%3E%3Crect x='4' y='4' width='120' height='120' rx='25' fill='%2304162F' stroke='url(%23r)' stroke-width='4'/%3E%3Cpath d='M42 32h46l8 74H34z' fill='url(%23b)'/%3E%3Cpath d='M53 33C53 13 77 13 77 33' fill='none' stroke='%23fff' stroke-width='5.5' stroke-linecap='round'/%3E%3Cpath d='M45 43h26c11 0 17 5 17 13 0 7-5 12-13 14 12 2 18 9 18 19 0 11-9 18-23 18H45z' fill='%23fff'/%3E%3Cpath d='M57 51h11c5 0 8 3 8 7s-3 6-8 6H57zM57 77h13c7 0 11 5 11 12s-4 11-11 11H57z' fill='%230284C7'/%3E%3Cpath d='M67 80h6v8h4l-7 7-7-7h4z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#fff;--ink:#202124;--mut:#5F6368;--line:#E8EAED;--field:#F1F3F4;--ins:#01875F;--insi:#fff;--tab-bg:#e8f0fe;--tab-ink:#1967d2;--chip-bg:#E8F0FE;--chip-ink:#1A5FB4;--nav:#f0f3f8;--nav-ink:#5f6368;--nav-act:#001d35;--nav-pill:#c2e7ff;--card-bg:#f8f9fa;--warn:#D97706;--err:#DC2626}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131314;--ink:#E3E3E3;--mut:#A8ABAF;--line:#2B2C2E;--field:#1F2022;--ins:#5FD4A0;--insi:#00201A;--tab-bg:#1D3557;--tab-ink:#93C5FD;--chip-bg:#1D3557;--chip-ink:#93C5FD;--nav:#1B1C1E;--nav-ink:#A8ABAF;--nav-act:#C2E7FF;--nav-pill:#004A77;--card-bg:#1B1C1E}}
+:root[data-theme="dark"]{--bg:#131314;--ink:#E3E3E3;--mut:#A8ABAF;--line:#2B2C2E;--field:#1F2022;--ins:#5FD4A0;--insi:#00201A;--tab-bg:#1D3557;--tab-ink:#93C5FD;--chip-bg:#1D3557;--chip-ink:#93C5FD;--nav:#1B1C1E;--nav-ink:#A8ABAF;--nav-act:#C2E7FF;--nav-pill:#004A77;--card-bg:#1B1C1E}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.6;padding-bottom:92px}
+.wrap{max-width:720px;margin:auto}
+header{position:sticky;top:0;background:var(--bg);z-index:5;padding:10px 14px 0}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.logo{width:46px;height:46px;margin-inline-start:auto;filter:drop-shadow(0 2px 6px rgba(2,132,199,.3))}
+.brand-txt{font-weight:700;font-size:18px;letter-spacing:-.2px;background:linear-gradient(135deg,#0284C7,#2563EB);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand-txt{background:linear-gradient(135deg,#38BDF8,#60A5FA);-webkit-background-clip:text;-webkit-text-fill-color:transparent}}
+:root[data-theme="dark"] .brand-txt{background:linear-gradient(135deg,#38BDF8,#60A5FA);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#0284C7,#1D4ED8);color:#fff;border:0;font-weight:700;cursor:pointer;font-family:inherit;display:grid;place-items:center;box-shadow:0 2px 6px rgba(2,132,199,.25)}
+.safe-pill{font-size:11px;background:#01875F18;color:var(--ins);padding:3px 9px;border-radius:999px;font-weight:700}
+.net-off{display:none;background:#DC26261A;color:var(--err);border:1px solid #DC262633;border-radius:12px;padding:7px 12px;font-size:12px;font-weight:700;text-align:center;margin-bottom:8px}
+.net-off.on{display:block}
+.search{display:flex;align-items:center;gap:8px;background:var(--field);border-radius:15px;padding:0 12px;height:44px;margin-bottom:10px}
+.search input{flex:1;border:0;background:none;font:inherit;color:var(--ink);min-width:0;outline:none}
+.clr-q{border:0;background:none;color:var(--mut);font-size:18px;cursor:pointer;padding:4px 6px;display:none}
+.clr-q.on{display:inline-flex}
+.tabs{display:flex;gap:9px;padding:0 0 12px;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar,.car::-webkit-scrollbar,.chips::-webkit-scrollbar{display:none}
+.tabs button{border:0;border-radius:28px;background:var(--field);padding:10px 18px;color:var(--ink);font-size:14px;white-space:nowrap;cursor:pointer;font-family:inherit}
+.tabs button[aria-selected="true"]{background:var(--tab-bg);color:var(--tab-ink);font-weight:500}
+.sec{padding:18px 16px 8px;font-weight:500;font-size:19px;display:flex;align-items:center;justify-content:space-between}
+.sec small{font-size:12px;color:var(--mut);font-weight:400}
+.car{display:flex;gap:14px;overflow-x:auto;padding:2px 14px 14px}
+.card{flex:none;width:132px;cursor:pointer;background:none;border:0;padding:0;text-align:start;font-family:inherit;color:inherit}
+.icon{display:grid;place-items:center;border-radius:22px;width:88px;height:88px;border:1px solid var(--line);overflow:hidden;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.icon img{width:100%;height:100%;object-fit:cover;padding:0;display:block}
+.icon img.mono{object-fit:contain;padding:12px}
+.icon svg{width:100%;height:100%;display:block}
+.item{display:flex;gap:10px;align-items:center;padding:8px 16px}
+.item-open{flex:1;min-width:0;display:flex;gap:14px;align-items:center;background:none;border:0;padding:4px 0;cursor:pointer;text-align:start;font-family:inherit;color:inherit}
+.item-open:active,.card:active{opacity:.75}
+.item .icon{width:64px;height:64px;border-radius:16px;flex:none}
+.item .info{flex:1;min-width:0}
+.dl-mini{flex:none;border:1px solid var(--ins);color:var(--ins);background:transparent;border-radius:999px;padding:6px 13px;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;min-width:76px;justify-content:center;cursor:pointer;font-family:inherit}
+.dl-mini:active,.dl-mini.busy{background:var(--ins);color:var(--insi)}
+.dl-mini.paused{border-color:var(--warn);background:#F59E0B22;color:var(--warn)}
+.rank{width:20px;text-align:center;font-size:14px;font-weight:700;color:var(--mut);flex:none}
+.name{font-size:14px;margin-top:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.item .name{font-size:15px;margin-top:0;font-weight:500}
+.sub{font-size:12px;color:var(--mut)}
+.btn{border:0;border-radius:999px;background:var(--ins);color:var(--insi);font-weight:700;padding:10px 18px;width:100%;cursor:pointer;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:6px;font-family:inherit;font-size:15px}
+.btn.sec-btn{background:var(--field);color:var(--ink);margin-top:8px;font-weight:500}
+.btn.warn-btn{background:#F59E0B22;color:var(--warn);margin-top:8px}
+.btn.err-btn{background:#DC262622;color:var(--err);margin-top:8px}
+.btn.sm{padding:6px 14px;font-size:13px;width:auto;margin-top:0}
+.banner{margin:8px 14px 4px;border-radius:18px;padding:16px;background:linear-gradient(135deg,#0284C7,#1D4ED8);color:#fff}
+.banner h2{margin:0 0 4px;font-size:18px}
+.banner p{margin:0 0 12px;font-size:13px;opacity:.92}
+.banner .b-btn{background:#fff;color:#0369A1;border:0;border-radius:999px;padding:7px 16px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.det{padding:6px 14px 20px}
+.det-top{display:flex;align-items:center;justify-content:space-between;padding:4px 6px}
+.ic-btn{background:none;border:0;color:var(--ink);cursor:pointer;padding:8px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
+.ic-btn.on{color:var(--ins)}
+.back{background:none;border:0;font-size:24px;padding:4px 10px;cursor:pointer;color:inherit}
+.dh{display:flex;gap:16px;align-items:flex-start;margin:6px 0 16px}
+.dh .icon{width:76px;height:76px;border-radius:18px;flex:none}
+.dh h1{font-size:22px;margin:0}
+.dev{color:var(--ins);font-weight:500;font-size:14px;background:none;border:0;padding:0;cursor:pointer;font-family:inherit}
+.stats{display:flex;align-items:center;margin:0 0 16px;padding:6px 0;overflow-x:auto}
+.stat{flex:1;min-width:72px;text-align:center;padding:0 8px;border-inline-end:1px solid var(--line)}
+.stat:last-child{border-inline-end:0}
+.stat b{display:block;font-size:14px}
+.stat span{font-size:11px;color:var(--mut)}
+.box{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:var(--bg)}
+.box-title{font-weight:700;font-size:15px;margin:0 0 8px}
+.rate-wrap{display:flex;gap:16px;align-items:center;margin:10px 0}
+.rate-big{text-align:center;min-width:74px}
+.rate-big b{font-size:36px;line-height:1;display:block}
+.bars{flex:1}
+.bar-row{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--mut);margin:2px 0}
+.bar-tr{flex:1;height:7px;background:var(--field);border-radius:99px;overflow:hidden}
+.bar-fl{height:100%;background:var(--ins);border-radius:99px}
+.stars-pick{display:flex;gap:6px;margin:8px 0}
+.stars-pick button{background:none;border:0;font-size:24px;color:var(--line);cursor:pointer;padding:0 2px}
+.stars-pick button.on{color:#fbbc04}
+.inp{width:100%;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:10px;padding:9px 12px;font:inherit;font-size:13px;outline:none;margin-bottom:8px}
+.rev-item{border-top:1px solid var(--line);padding:10px 0;font-size:13px}
+.cat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:4px 14px 14px}
+.cat-card{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card-bg);border-radius:14px;padding:12px;cursor:pointer;font-family:inherit;color:inherit;text-align:start}
+.cat-dot{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:700;flex:none;font-size:15px}
+.trend-wrap{display:flex;flex-wrap:wrap;gap:8px;padding:4px 14px 10px}
+.trend-btn{border:1px solid var(--line);background:var(--card-bg);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:6px}
+nav.bottom{position:fixed;inset:auto 0 0;background:var(--nav);border-top:1px solid var(--line);z-index:6;padding:6px 0 4px}
+nav.bottom div{max-width:720px;margin:auto;display:flex}
+nav.bottom button{flex:1;background:none;border:0;padding:2px 0 4px;color:var(--nav-ink);font-size:12px;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav.bottom .pill{width:56px;height:30px;border-radius:999px;display:grid;place-items:center;transition:background .15s}
+nav.bottom button[aria-current="page"]{color:var(--nav-act);font-weight:700}
+nav.bottom button[aria-current="page"] .pill{background:var(--nav-pill)}
+.dl-bar{position:fixed;inset:auto 0 66px;z-index:18;padding:0 12px;display:none}
+.dl-bar.on{display:block}
+.dl-card{max-width:696px;margin:auto;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:11px 14px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.dl-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:7px}
+.dl-track{height:6px;background:var(--field);border-radius:999px;overflow:hidden;margin-bottom:8px}
+.dl-fill{height:100%;background:linear-gradient(90deg,#0284C7,#01875F);width:0%;transition:width .2s linear;border-radius:999px}
+.dl-fill.paused{background:var(--warn)}
+.dl-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.empty{text-align:center;color:var(--mut);padding:48px 20px}
+.toast{position:fixed;bottom:168px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 18px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:35;font-size:14px;white-space:nowrap}
+.toast.on{opacity:1}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 14px}
+.chip{border:1px solid var(--line);background:none;border-radius:8px;padding:4px 14px;white-space:nowrap;cursor:pointer;font-family:inherit;color:inherit;font-size:13px}
+.chip[aria-pressed="true"]{background:var(--chip-bg);color:var(--chip-ink);border-color:transparent}
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;place-items:center;z-index:25;padding:14px}
+.modal-bg.on{display:grid}
+.modal{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:18px;width:100%;max-width:440px;max-height:90vh;overflow-y:auto}
+.modal h3{margin:0 0 4px;font-size:18px}
+.seg{display:flex;gap:6px;margin:10px 0 14px}
+.seg button{flex:1;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:10px;padding:7px;font-family:inherit;font-size:12px;cursor:pointer}
+.seg button.on{background:var(--tab-bg);color:var(--tab-ink);border-color:transparent;font-weight:700}
+.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:10px 0 14px}
+.kpi{border:1px solid var(--line);background:var(--card-bg);border-radius:12px;padding:10px;text-align:center}
+.kpi b{font-size:20px;display:block;color:var(--ins)}
+.row-card{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:var(--card-bg)}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.b-pend{background:#F59E0B22;color:var(--warn)}
+.b-ok{background:#01875F22;color:var(--ins)}
+.b-rej{background:#DC262622;color:var(--err)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="bs-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22D3EE"/><stop offset=".5" stop-color="#3B82F6"/><stop offset="1" stop-color="#06B6D4"/></linearGradient>
+    <radialGradient id="bs-bg" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#0B2948"/><stop offset="1" stop-color="#020817"/></radialGradient>
+    <linearGradient id="bs-bag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38BDF8"/><stop offset=".55" stop-color="#0284C7"/><stop offset="1" stop-color="#075985"/></linearGradient>
+    <linearGradient id="bs-side" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0369A1"/><stop offset="1" stop-color="#082F49"/></linearGradient>
+    <linearGradient id="bs-w" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".75" stop-color="#E0F2FE"/><stop offset="1" stop-color="#93C5FD"/></linearGradient>
+    <linearGradient id="bs-sw" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#06B6D4"/><stop offset=".5" stop-color="#67E8F9"/><stop offset="1" stop-color="#38BDF8"/></linearGradient>
+    <linearGradient id="bs-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#84CC16"/><stop offset="1" stop-color="#16A34A"/></linearGradient>
+    <linearGradient id="bs-bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient>
+    <linearGradient id="bs-or" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FACC15"/><stop offset="1" stop-color="#EA580C"/></linearGradient>
+    <linearGradient id="bs-pu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C084FC"/><stop offset="1" stop-color="#7E22CE"/></linearGradient>
+    <symbol id="bstore-logo" viewBox="0 0 128 128">
+      <rect width="128" height="128" rx="28" fill="#020817"/>
+      <rect x="4" y="4" width="120" height="120" rx="25" fill="url(#bs-bg)" stroke="url(#bs-rim)" stroke-width="3.5"/>
+      <path d="M58 29 C58 14, 81 14, 83 30" fill="none" stroke="#CBD5E1" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M88 26 L102 32 L110 101 L96 111 Z" fill="url(#bs-side)"/>
+      <path d="M40 31 Q41 26 46 26 H88 Q93 26 94 31 L101 104 Q101 111 94 111 H37 Q31 111 32 104 Z" fill="url(#bs-bag)"/>
+      <circle cx="52" cy="33" r="3.8" fill="#0F172A" stroke="#E2E8F0" stroke-width="1.8"/>
+      <circle cx="77" cy="33" r="3.8" fill="#0F172A" stroke="#E2E8F0" stroke-width="1.8"/>
+      <path d="M52 33 C52 11, 77 11, 77 33" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+      <path d="M48 44 H73 C85 44, 91 50, 91 59 C91 67, 85 72, 76 74 C89 76, 96 84, 96 95 C96 106, 86 113, 71 113 H45 V105 L49 101 V50 L45 46 Z" fill="#075985" opacity=".75"/>
+      <path d="M45 41 H70 C82 41, 88 47, 88 56 C88 64, 82 69, 73 71 C86 73, 93 81, 93 92 C93 103, 83 110, 68 110 H42 V102 L46 98 V47 L42 43 Z" fill="url(#bs-w)"/>
+      <path d="M57 49 H68 C74 49, 77 52, 77 56.5 C77 61, 74 64, 68 64 H57 Z" fill="#0369A1"/>
+      <path d="M57 76 H70 C78 76, 82 81.5, 82 90 C82 98.5, 78 102, 70 102 H57 Z" fill="#0369A1"/>
+      <path d="M67 80 H73 V87 H77 L70 94 L63 87 H67 Z" fill="#FFFFFF"/>
+      <path d="M61 93 V98 H79 V93" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M22 92 C35 80, 66 71, 96 58 C113 50, 118 35, 102 25 C119 36, 118 55, 97 65 C68 78, 38 87, 25 99 Z" fill="url(#bs-sw)"/>
+      <rect x="37" y="36" width="5" height="5" rx="1.5" fill="#22D3EE"/>
+      <rect x="13" y="51" width="5" height="5" rx="1.5" fill="#2DD4BF"/>
+      <rect x="12" y="69" width="5" height="5" rx="1.5" fill="#38BDF8"/>
+      <rect x="15" y="83" width="5" height="5" rx="1.5" fill="#C084FC"/>
+      <g transform="translate(17 34) rotate(-14)"><rect width="19" height="19" rx="5" fill="url(#bs-g)" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/><path d="M5 10.5a4.5 4.5 0 0 1 9 0v3.5H5v-3.5Zm1.5-5.5l1.2 1.8m4.6-1.8l-1.2 1.8" stroke="#fff" stroke-width="1.3" stroke-linecap="round" fill="#fff"/></g>
+      <g transform="translate(33 44) rotate(-7)"><rect width="20" height="20" rx="5" fill="url(#bs-bl)" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/><path d="M5 8.5h10a2.5 2.5 0 0 1 2.4 3l-.7 3a1.8 1.8 0 0 1-3.2.7L12 13.5H8l-1.5 1.7a1.8 1.8 0 0 1-3.2-.7l-.7-3A2.5 2.5 0 0 1 5 8.5Z" fill="#fff"/></g>
+      <g transform="translate(15 57) rotate(-16)"><rect width="19" height="19" rx="5" fill="url(#bs-or)" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/><path d="M7.5 13V6.5l6-1.5v6.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="13.5" r="2" fill="#fff"/><circle cx="12" cy="12" r="2" fill="#fff"/></g>
+      <g transform="translate(19 76) rotate(-11)"><rect width="18" height="18" rx="4.5" fill="url(#bs-pu)" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/><path d="M6.5 5.2v7.6l6.5-3.8z" fill="#fff"/></g>
+    </symbol>
+  </defs>
+</svg>
+
+
+<header><div class="wrap">
+<div class="top">
+  <button class="av" id="menuBtn" title="حساب، توسعه‌دهنده و مدیریت">B</button>
+  <span class="brand-txt">Open App</span>
+  <span class="safe-pill" id="safeBadge">پاک ✓</span>
+  <svg class="logo" viewBox="0 0 128 128" aria-label="Open App"><use href="#bstore-logo"/></svg>
+</div>
+<div class="net-off" id="netOff">📡 اتصال اینترنت قطع است — لطفاً وای‌فای یا موبایل دیتا را روشن کنید</div>
+<label class="search"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg><input id="q" placeholder="جستجوی برنامه و بازی"><button type="button" class="clr-q" id="clrQ" aria-label="پاک کردن">✕</button></label>
+<div class="tabs" id="tabs"></div>
+</div></header>
+
+<main class="wrap" id="view"></main>
+
+<div class="dl-bar" id="dlBar">
+  <div class="dl-card">
+    <div class="dl-head">
+      <div style="min-width:0;flex:1">
+        <b id="dlTitle" style="display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">در حال دانلود...</b>
+        <span class="sub" id="dlMeta">آماده‌سازی...</span>
+      </div>
+      <b id="dlPct" style="color:var(--ins);font-size:15px">۰٪</b>
+    </div>
+    <div class="dl-track"><div class="dl-fill" id="dlFill"></div></div>
+    <div class="dl-acts">
+      <button type="button" class="btn sm sec-btn" style="margin:0" id="dlPauseBtn" style="display:none">دانلود مجدد ↻</button>
+      <button type="button" class="btn sm" style="display:none" id="dlInstallBtn">نصب برنامه 📲</button>
+      <button type="button" class="btn sm err-btn" style="margin:0" id="dlCancelBtn">لغو ✕</button>
+      <button type="button" class="sub" id="dlChromeHelp" style="margin-inline-start:auto;background:none;border:0;text-decoration:underline;cursor:pointer;font-family:inherit">راهنمای نسخه مستقل</button>
+    </div>
+  </div>
+</div>
+
+<nav class="bottom"><div id="bnav"></div></nav>
+<div class="toast" id="toast"></div>
+
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+      <svg style="width:48px;height:48px;flex:none;border-radius:12px" viewBox="0 0 128 128"><use href="#bstore-logo"/></svg>
+      <div><h3>Open App | فروشگاه برنامه‌ها</h3><div class="sub">نسخه پاک و آزاد · فیلتر اخلاقی فعال ✓</div></div>
+    </div>
+    <div class="sub" style="margin-bottom:4px">پوسته ظاهری (تم):</div>
+    <div class="seg" id="themeSeg">
+      <button data-th="auto">خودکار</button>
+      <button data-th="light">روشن</button>
+      <button data-th="dark">تاریک</button>
+    </div>
+    <button class="btn" id="openDevBtn">پنل توسعه‌دهندگان (ثبت برنامه)</button>
+    <button class="btn sec-btn" id="openPmBtn">پنل مدیر پروژه (تایید و کنترل)</button>
+    <button class="btn sec-btn" id="dlHtmlBtn">دانلود فایل HTML یکپارچه ↓</button>
+    <button class="btn sec-btn" id="guideBtn">راهنمای تبدیل به اپ اندروید (APK)</button>
+    <button class="btn sec-btn" id="clearLibBtn">بازنشانی تاریخچه و نظرات</button>
+    <button class="btn sec-btn" id="closeModalBtn">بستن</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="devModalBg"><div class="modal" id="devModal"></div></div>
+<div class="modal-bg" id="pmModalBg"><div class="modal" id="pmModal"></div></div>
+<div class="modal-bg" id="msgModalBg"><div class="modal" id="msgModal"></div></div>
+
+<script>
+const A=[
+{i:"hp",n:"HesabPay (حساب‌پی)",d:"مالی و بانکی",p:"af.hesab.app",ic:"https://cdn.aptoide.com/imgs/b/7/2/b72d55c5e8e629d8d7d1948a22e2e94a_icon.jpg",c:"00A859",r:4.7,sz:90,dl:"+۵۰۰ هزار",af:1,dev:"HesabPay",x:"کیف پول دیجیتال رسمی افغانستان؛ پرداخت قبض برق برشنا، کریدت موبایل و انتقال پول."},
+{i:"az",n:"AziPay (عزیزی بانک)",d:"مالی و بانکی",p:"com.azizi.azipay",ic:"https://play-lh.googleusercontent.com/yGiKK2abKgMBn9IYbfIHdL94xQ0o645BTDdV_QpIT2v3L8ftnr1w--Uu4IMVLIvWgcvIv9kECEsoFNt-jCuWmw=w240-h480-rw",c:"00529B",r:4.5,sz:34,dl:"+۱۰۰ هزار",af:1,dev:"Azizi Bank",x:"کیف پول و خدمات بانکی آنلاین عزیزی بانک برای انتقال وجه و برداشت بدون کارت."},
+{i:"aib",n:"AIB My Bank",d:"مالی و بانکی",p:"com.ofss.aibonline",c:"0E7490",r:4.3,sz:45,dl:"+۱۰۰ هزار",af:1,dev:"Afghanistan International Bank",x:"اپلیکیشن رسمی بانک بین‌المللی افغانستان برای مدیریت حساب و حواله."},
+{i:"sf",n:"Sarafiy (سرافی)",d:"مالی و بانکی",p:"com.sarafiy",c:"0F766E",r:4.6,sz:24,dl:"+۱۰۰ هزار",af:1,dev:"Sarafiy",x:"نرخ لحظه‌ای ارزها در سرای شهزاده کابل، هرات، مزار و قندهار، قیمت طلا، تیل و تبدیل اسعار."},
+{i:"eb",n:"eBreshna (برشنا)",d:"خدمات و خرید",p:"com.khaliddurrani.eBreshna",ic:"https://image.winudf.com/v2/image1/Y29tLmtoYWxpZGR1cnJhbmkuZUJyZXNobmFfaWNvbl8xNzg3NTE2MjA2XzA2MA/icon.png?w=184&fakeurl=1",c:"0284C7",r:4.7,sz:29,dl:"+۱۰۰ هزار",af:1,dev:"DABS / Aziz Jalalzai",x:"مشاهده، دانلود PDF و چاپ بل برق شرکت برشنا افغانستان و بررسی سوابق مصرف."},
+{i:"ac",n:"تقویم افغان (Afghan One)",d:"خدمات و خرید",p:"com.afghancalendar.app",ic:"https://play-lh.googleusercontent.com/pcsb/AEecphbp0iOgwcJ36PlRvwFtV5PiA063dv5V2QTxzeH890WDDstyrmPFHsBHj60VwOAoBXrI4ALMKHWxXGffDup7OYZmYXAZawgM=w240-h480-rw",c:"15803D",r:4.8,sz:50,dl:"+۱۰۰ هزار",af:1,dev:"NovaByte Studios",x:"تقویم سه‌گانه هجری شمسی، قمری و میلادی با اوقات شرعی شهرهای افغانستان، قبله‌نما و نرخ اسعار."},
+{i:"ll",n:"Leelam.af (لیلام)",d:"خدمات و خرید",p:"af.leelam",c:"F97316",r:4.2,sz:41,dl:"+۵۰۰ هزار",af:1,dev:"Leelam.af",x:"بزرگ‌ترین بازار خرید و فروش آنلاین موتر، موبایل، خانه و لوازم در افغانستان."},
+{i:"et",n:"My Etisalat AFG",d:"سیم‌کارت و مخابرات",p:"com.afg.etisalatk",ic:"https://img.utdstc.com/icon/eeb/503/eeb503b30066f69055941efb53a860539bcc566b32420ed98f63d024d92a2e90:600",c:"65B32E",r:4.5,sz:39,dl:"+۱ میلیون",af:1,dev:"Etisalat Afghanistan",x:"مدیریت سیم‌کارت اتصالات افغانستان، خرید بسته اینترنت، تماس و بررسی موجودی."},
+{i:"rs",n:"My Roshan",d:"سیم‌کارت و مخابرات",p:"af.roshan.myroshan",ic:"https://img.utdstc.com/icon/b60/d30/b60d304bbe6b78540bc6579626bf2e1203141a92903a53a3a4fa273cb99939fe:600",c:"E11D48",r:4.4,sz:25,dl:"+۱ میلیون",af:1,dev:"Roshan TDCA",x:"اپلیکیشن رسمی روشن برای فعال‌سازی بسته‌های اینترنت، تماس، قرضه و بررسی حساب."},
+{i:"aw",n:"AWCC Asan",d:"سیم‌کارت و مخابرات",p:"com.awcc.asan",ic:"https://img.utdstc.com/icon/25a/227/25a2278b2d5a1ef9e7187ccb1bc7546970883a39598d86a1432b2cb1d629612d:600",c:"1D4ED8",r:4.3,sz:31,dl:"+۱ میلیون",af:1,dev:"Afghan Wireless",x:"مدیریت آسان سیم‌کارت افغان‌بیسیم، خرید بسته‌های روزانه و ماهانه و کریدت."},
+{i:"sl",n:"My Salaam",d:"سیم‌کارت و مخابرات",p:"com.iwhalecloud.clp.aftel",ic:"https://play-lh.googleusercontent.com/l5ZLCv_G0mNrPvWoDfSCqVkRj753LlQDfkJATNfwd_3WQynkIeo2UDetmxlNVRuphHgakEZHvTN2kraEBfJn=s0-br30",c:"0284C7",r:4.4,sz:107,dl:"+۵۰۰ هزار",af:1,dev:"Afghan Telecom",x:"اپلیکیشن رسمی شبکه سلام برای فعال‌سازی بسته‌های اینترنت و مدیریت سیم‌کارت."},
+{i:"rta",n:"RTA ملی افغانستان",d:"رسانه",p:"af.techsharks.rtaafghanistan",ic:"https://play-lh.googleusercontent.com/qY-yqu9shSC3Yw2WDrsLlxcOyYEQSkrefnp5gyA-AJZgBeF-8qXlyS2k6ZfWvWNlp1vwvsSC7jzqZKKwEAJcLg=w240-h480-rw",c:"1E3A8A",r:4.5,sz:12,dl:"+۵۰ هزار",af:1,dev:"RTA Media",x:"اخبار افغانستان و پخش زنده رادیو و تلویزیون ملی افغانستان."},
+{i:"kn1",n:"امتحان کانکور (Kankor.io)",d:"آموزش و دینی",p:"io.kankor.app",c:"0D9488",r:4.7,sz:85,dl:"+۱۰۰ هزار",af:1,dev:"NovaByte Studios",x:"بانک کامل سوالات کانکور افغانستان به دری و پشتو با آزمون‌های آزمایشی."},
+{i:"kn2",n:"KankorAsan (کانکور آسان)",d:"آموزش و دینی",p:"com.kankorasan.kankorasan",c:"2563EB",r:4.6,sz:38,dl:"+۵۰ هزار",af:1,dev:"KankorAsan",x:"آمادگی امتحان کانکور، تمرین موضوعی، امتحانات آزمایشی و معلم هوشمند به دری و پشتو."},
+{i:"qr",n:"Quran for Android",d:"آموزش و دینی",p:"com.quran.labs.androidquran",ic:"https://img.utdstc.com/icon/f25/297/f252977c0beddc62c282ecb230c87d8265fa7fe2e0ca5c3809e62308668b92ff:600",c:"15803D",r:4.9,sz:14,dl:"+۵۰ میلیون",af:1,dev:"Quran Android",x:"قرآن کریم کامل با خط روشن، تلاوت قاریان و ترجمه فارسی بدون هیچ‌گونه تبلیغ."},
+{i:"dl",n:"Duolingo",s:"duolingo",d:"آموزش و دینی",p:"com.duolingo",ic:"https://img.utdstc.com/icon/2f0/0c7/2f00c73955269e6efb65cc04160dbd7473c7a9f8a90d16bb70c0b90322c40961:600",c:"58CC02",r:4.8,sz:47,dl:"+۵۰۰ میلیون",dev:"Duolingo",x:"یادگیری رایگان زبان انگلیسی و ده‌ها زبان دیگر با درس‌های کوتاه روزانه."},
+{i:"zp",n:"Zapya (زاپیا)",d:"مدیریت فایل",p:"com.dewmobile.kuaiya.play",ic:"https://img.utdstc.com/icon/3e5/962/3e5962133d00e2a89208ca1ce1c6f49f27b76c0a6834cb42fa770e1cd4b91c9f:600",c:"EC4899",r:4.6,sz:26,dl:"+۵۰۰ میلیون",af:1,dev:"DewMobile",x:"ارسال و دریافت فوق‌سریع عکس، ویدیو، آهنگ و برنامه بین گوشی‌ها و کامپیوتر بدون نیاز به اینترنت."},
+{i:"xd",n:"Xender (زندر)",d:"مدیریت فایل",p:"cn.xender",ic:"https://img.utdstc.com/icon/bb7/75a/bb775a0f76931ba9b03a6a6f15a8e1ace17048286bd7a2a40559ca30d774f179:600",c:"16A34A",r:4.7,sz:20,dl:"+۱ میلیارد",af:1,dev:"Xender File Sharing",x:"انتقال سریع فایل بین اندروید، آیفون و کامپیوتر با سرعت بالا بدون مصرف اینترنت."},
+{i:"sm",n:"ShareMe (شیرمی)",d:"مدیریت فایل",p:"com.xiaomi.midrop",ic:"https://img.utdstc.com/icon/410/0a8/4100a8b528c03faea82bc0deecf66c02ace5b3fd649d468d51c6d18f88b263cd:600",c:"2563EB",r:4.7,sz:28,dl:"+۱ میلیارد",af:1,dev:"Xiaomi Inc.",x:"ابزار رسمی شیائومی برای ارسال بی‌سیم و آفلاین فایل‌ها با امکان ادامه دانلود قطع‌شده و بدون تبلیغ."},
+{i:"sh",n:"SHAREit",d:"مدیریت فایل",p:"com.lenovo.anyshare.gps",c:"0072FF",r:4.6,sz:71,dl:"+۵ میلیارد",af:1,dev:"Smart Media4U",x:"انتقال فوق‌سریع فایل، ویدیو، عکس و برنامه بین گوشی‌ها بدون نیاز به اینترنت."},
+{i:"fl",n:"Files by Google",d:"مدیریت فایل",p:"com.google.android.apps.nbu.files",ic:"https://img.utdstc.com/icon/d3e/5d5/d3e5d539738c36738d8d7da826886afa7c927128e810536e8441ea5ce1b151cc:600",c:"4285F4",r:4.6,sz:22,dl:"+۵ میلیارد",af:1,dev:"Google LLC",x:"مدیریت فایل رسمی گوگل؛ پاکسازی حافظه، انتقال آفلاین فایل و پوشه امن رمزدار."},
+{i:"cx",n:"Cx File Explorer",d:"مدیریت فایل",p:"com.cxinventor.file.explorer",ic:"https://img.utdstc.com/icon/69e/fcd/69efcd7b5ef4cd23cecd0c1d5c8a596f76401a4813c40282fbb4c09507fa35e6:600",c:"F97316",r:4.8,sz:13,dl:"+۱۰ میلیون",af:1,dev:"Cx File Explorer",x:"مدیریت فایل قدرتمند، سبک و بدون تبلیغ با تحلیل فضای حافظه و دسترسی شبکه/FTP."},
+{i:"za",n:"ZArchiver",d:"مدیریت فایل",p:"ru.zdevs.zarchiver",ic:"https://img.utdstc.com/icon/9e2/65b/9e265b28c03f62fafb74185b62a53ba3f65b536776845b4a537c62372234a584:600",c:"2563EB",r:4.7,sz:6,dl:"+۱۰۰ میلیون",af:1,dev:"ZDevs",x:"بهترین ابزار مدیریت فایل‌های فشرده ZIP، RAR، 7z و نصب فایل‌های XAPK بدون تبلیغ."},
+{i:"rar",n:"RAR (وین‌رار)",d:"مدیریت فایل",p:"com.rarlab.rar",ic:"https://img.utdstc.com/icon/e60/55f/e6055f932d15a9451379c6bd0eceee301bd94f867dc7377cb2959be9a6861abd:600",c:"7C3AED",r:4.6,sz:6,dl:"+۱۰۰ میلیون",dev:"RARLAB",x:"نرم‌افزار رسمی WinRAR برای ساخت، رمزگذاری و باز کردن فایل‌های RAR و ZIP."},
+{i:"nv",n:"Nova Launcher",d:"لانچر",p:"com.teslacoilsw.launcher",ic:"https://img.utdstc.com/icon/75f/fa8/75ffa88f3f278ef5fa80e2608e8a7d4b9a56801def032f0dcfaab1cf0addd1da:600",c:"EF4444",r:4.7,sz:14,dl:"+۵۰ میلیون",dev:"TeslaCoil Software",x:"بهترین و سریع‌ترین لانچر اندروید با شخصی‌سازی کامل آیکن‌ها، ژست‌های حرکتی و ظاهر صفحه اصلی."},
+{i:"ml",n:"Microsoft Launcher",d:"لانچر",p:"com.microsoft.launcher",ic:"https://img.utdstc.com/icon/06d/f19/06df19aaaf5f8ed68ef5744360d224ed94707262aab332eeb359c3fbc409c5bf:600",c:"0078D4",r:4.6,sz:46,dl:"+۵۰ میلیون",dev:"Microsoft Corporation",x:"لانچر رسمی و سبک مایکروسافت با والپیپرهای روزانه Bing، حالت تاریک و مدیریت ویجت‌ها."},
+{i:"ng",n:"Niagara Launcher",d:"لانچر",p:"bitpit.launcher",ic:"https://img.utdstc.com/icon/02f/782/02f782b1f5d77ae70328633ded74a3c9c94b6951a151e57070d27e08f9eadf3d:600",c:"38BDF8",r:4.8,sz:16,dl:"+۵ میلیون",dev:"Peter Huber",x:"لانچر مینیمال، فوق‌العاده روان و یک‌دستی برای دسترسی فوری به برنامه‌ها."},
+{i:"gg",n:"Google Gallery",d:"گالری و عکس",p:"com.google.android.apps.photosgo",ic:"https://img.utdstc.com/icon/b46/731/b46731d55c3475d7085630658cd08d019a96844d8b24169968b8e4c11ed1dada:600",c:"4285F4",r:4.7,sz:18,dl:"+۵۰۰ میلیون",af:1,dev:"Google LLC",x:"گالری سبک، سریع و ۱۰۰٪ آفلاین گوگل برای دسته‌بندی هوشمند عکس‌ها و ویدیوها بدون تبلیغ."},
+{i:"gp",n:"Google Photos",d:"گالری و عکس",p:"com.google.android.apps.photos",ic:"https://img.utdstc.com/icon/2cc/ec5/2ccec53341a99a3f811229b4fd47a31065f4e513f3cc795e805aee8dae23f9b1:600",c:"4285F4",r:4.5,sz:96,dl:"+۱۰ میلیارد",dev:"Google LLC",x:"گالری رسمی گوگل با پشتیبان‌گیری ابری، پوشه قفل‌شده و ابزارهای ویرایش عکس."},
+{i:"fg",n:"Fossify Gallery",d:"گالری و عکس",p:"org.fossify.gallery",ic:"https://img.utdstc.com/icon/0ce/39f/0ce39ff1c76625e454dabdf2dbde36a6a11f39502099d7de9348d947159a8b24:600",c:"F97316",r:4.9,sz:15,dl:"+۱ میلیون",af:1,dev:"Fossify",x:"گالری متن‌باز، کاملاً رایگان، بدون تبلیغ و حافظ حریم خصوصی با ابزارهای ویرایش و مخفی‌سازی."},
+{i:"sn",n:"Snapseed",d:"گالری و عکس",p:"com.niksoftware.snapseed",ic:"https://img.utdstc.com/icon/28a/0af/28a0af9a15dc52c2348203250a700ebcb43518d48af1ccaa5daba3b9c04f582b:600",c:"16A34A",r:4.8,sz:147,dl:"+۱۰۰ میلیون",dev:"Google LLC",x:"ویرایشگر حرفه‌ای عکس از گوگل، کاملاً رایگان و بدون تبلیغ."},
+{i:"mx",n:"MX Player",d:"رسانه",p:"com.mxtech.videoplayer.ad",ic:"https://img.utdstc.com/icon/d4b/1c9/d4b1c9acf91de61473c884768eee25f8b9c76ecd557def5ae1b4f2ce4ac61963:600",c:"2563EB",r:4.7,sz:107,dl:"+۱ میلیارد",af:1,dev:"MX Media",x:"محبوب‌ترین پخش‌کننده ویدیو با پشتیبانی کامل از زیرنویس فارسی، زوم لمسی و پوشه مخفی."},
+{i:"vl",n:"VLC",s:"vlc",d:"رسانه",p:"org.videolan.vlc",ic:"https://img.utdstc.com/icon/ef3/c52/ef3c526d6bcf79394bdc51c9a5f74bcfc9f82e6f315e8261f8c8fac808218ca7:600",c:"FF8800",r:4.8,sz:35,dl:"+۱۰۰ میلیون",dev:"Videolabs",x:"پخش‌کننده تمام فرمت‌های ویدیویی و صوتی بدون تبلیغ."},
+{i:"cc",n:"CapCut",d:"رسانه",p:"com.lemon.lvoverseas",ic:"https://img.utdstc.com/icon/243/dc2/243dc2cf96790472cae686bdc14548f44dc98fbdeeafd39408679fd335d8ba21:600",c:"111827",r:4.7,sz:195,dl:"+۱ میلیارد",dev:"Bytedance",x:"بهترین برنامه تدوین ویدیو و ساخت کلیپ آموزشی و تبلیغاتی."},
+{i:"yt",n:"YouTube",s:"youtube",d:"رسانه",p:"com.google.android.youtube",ic:"https://img.utdstc.com/icon/367/c07/367c07a62d78fa7d0253ec501c789b8251ac8fb62e2d0185ed38c9417af1bed0:600",c:"FF0000",r:4.5,sz:64,dl:"+۱۰ میلیارد",dev:"Google LLC",x:"بزرگ‌ترین پلتفرم تماشای ویدیو و آموزش در جهان."},
+{i:"ym",n:"YouTube Music",s:"youtubemusic",d:"رسانه",p:"com.google.android.apps.youtube.music",ic:"https://img.utdstc.com/icon/523/04b/52304b9922feee8e533fc73a3bcbb763dbeae7570daf064a7d368460fea72ad0:600",c:"FF0000",r:4.6,sz:38,dl:"+۱ میلیارد",dev:"Google LLC",x:"پخش آهنگ‌ها و پادکست‌ها."},
+{i:"sp",n:"Spotify",s:"spotify",d:"رسانه",p:"com.spotify.music",ic:"https://img.utdstc.com/icon/c33/660/c33660c428c76d67328a601a2e89cbdee12ffaf4d41de8633327a411c580d163:600",c:"1DB954",r:4.7,sz:42,dl:"+۱ میلیارد",dev:"Spotify AB",x:"پخش موسیقی و پادکست‌های آموزشی و علمی."},
+{i:"filmnet",n:"فیلم‌نت",d:"رسانه",ic:"https://filmnet.ir/android-chrome-512x512.png",c:"E53935",r:4.5,sz:31,dl:"+۵ میلیون",u:"https://static.filmnet.ir/dl/Filmnet_Mobile_NoStore_latest.apk",x:"اپلیکیشن رسمی تماشای فیلم و سریال فارسی.",dev:"Filmnet"},
+{i:"cs",n:"CamScanner",d:"ابزار",p:"com.intsig.camscanner",ic:"https://img.utdstc.com/icon/099/134/09913487ceb2914a3d4be4baa89360a44487144df3f4e79efd45ab9dec2e303f:600",c:"19BC9C",r:4.8,sz:171,dl:"+۵۰۰ میلیون",af:1,dev:"INTSIG",x:"اسکن باکیفیت تذکره، پاسپورت و اسناد درسی با دوربین و تبدیل فوری به PDF."},
+{i:"ar",n:"Adobe Acrobat Reader",d:"ابزار",p:"com.adobe.reader",ic:"https://img.utdstc.com/icon/e36/23b/e3623b11a582b47e332ad79cc50484c2c83d375edf4dc8bc7e9334e9a5b80bad:600",c:"EF4444",r:4.7,sz:166,dl:"+۵۰۰ میلیون",dev:"Adobe",x:"نمایشگر رسمی و قدرتمند فایل‌های PDF با امکان امضا، حاشیه‌نویسی و جستجو."},
+{i:"wps",n:"WPS Office",d:"ابزار",p:"cn.wps.moffice_eng",ic:"https://img.utdstc.com/icon/6b0/f30/6b0f30c3c90a02bf73b37da28b0cbbc704ebe5341fdf1a44ddf6f6a7a91e475e:600",c:"EF4444",r:4.7,sz:118,dl:"+۵۰۰ میلیون",dev:"WPS Software",x:"باز کردن و ویرایش فایل‌های Word، Excel، PowerPoint و PDF در گوشی."},
+{i:"kp",n:"Google Keep",d:"ابزار",p:"com.google.android.keep",ic:"https://img.utdstc.com/icon/e3d/6ed/e3d6ed91edb6f9e3a5f836caacf10e05d3703c1db62b279dc65b4ad199422221:600",c:"F59E0B",r:4.7,sz:27,dl:"+۱ میلیارد",dev:"Google LLC",x:"دفترچه یادداشت سریع، فهرست خرید، یادآور و ضبط یادداشت صوتی."},
+{i:"tc",n:"Truecaller",d:"ابزار",p:"com.truecaller",ic:"https://img.utdstc.com/icon/ee2/30d/ee230d0fd69c19fc28752b036d4984cd73a1bf7d50de33eeaca449d4096b615e:600",c:"0EA5E9",r:4.6,sz:93,dl:"+۱ میلیارد",af:1,dev:"True Software",x:"شناسایی هویت تماس‌گیرنده‌های ناشناس و مسدودسازی خودکار شماره‌های مزاحم."},
+{i:"tr",n:"Google Translate",s:"googletranslate",d:"ابزار",p:"com.google.android.apps.translate",ic:"https://img.utdstc.com/icon/00b/edd/00beddfce3d3abb0d4061be1193ccd4337f4385d45bf9a738c89e15ea8622006:600",c:"4285F4",r:4.7,sz:32,dl:"+۱ میلیارد",af:1,dev:"Google LLC",x:"ترجمه متن، صدا و دوربین بین فارسی، پشتو، انگلیسی و سایر زبان‌ها."},
+{i:"zm",n:"Zoom Workplace",s:"zoom",d:"ابزار",p:"us.zoom.videomeetings",ic:"https://img.utdstc.com/icon/6e0/d5c/6e0d5c2ce6328b0c9faaa442901f24b27174795c98a2a6ca8b3f6535a1acd964:600",c:"2D8CFF",r:4.5,sz:140,dl:"+۱ میلیارد",dev:"Zoom Video",x:"برگزاری کلاس‌های آنلاین، کنفرانس‌ها و جلسات ویدیویی باکیفیت."},
+{i:"cn",n:"Canva",s:"canva",d:"ابزار",p:"com.canva.editor",ic:"https://img.utdstc.com/icon/431/c6b/431c6be8e8dbb358738980c75c35c56ee8e8c3238089ed9b6f04d295d4008970:600",c:"00C4CC",r:4.8,sz:46,dl:"+۱۰۰ میلیون",dev:"Canva",x:"طراحی گرافیک، لوگو، کارت ویزیت و پوستر با قالب‌های آماده."},
+{i:"om",n:"Organic Maps",d:"نقشه و سفر",p:"app.organicmaps",ic:"https://cdn.aptoide.com/imgs/5/b/a/5ba5ec4957bae8e443a249ae0e12f7af_icon.png",c:"16A34A",r:4.9,sz:90,dl:"+۱۰ میلیون",af:1,dev:"Organic Maps",x:"نقشه دقیق و مسیریابی ۱۰۰٪ آفلاین تمام شهرها و جاده‌های افغانستان بدون اینترنت."},
+{i:"gm",n:"Google Maps",s:"googlemaps",d:"نقشه و سفر",p:"com.google.android.apps.maps",ic:"https://img.utdstc.com/icon/3c9/c2b/3c9c2bb99146fdbbf0fc883d3f656c12354e7626daa492d38276d5f75d4b7a5d:600",c:"4285F4",r:4.7,sz:54,dl:"+۱۰ میلیارد",dev:"Google LLC",x:"نقشه دقیق شهرها، مسیریابی آنلاین و مکان‌های نزدیک."},
+{i:"w",n:"WhatsApp",s:"whatsapp",d:"پیام‌رسانی",p:"com.whatsapp",ic:"https://cdn.aptoide.com/imgs/2/7/d/27d8f9ef7935216a2c8fddfa54a32901_icon.png",c:"25D366",r:4.6,sz:48,dl:"+۵ میلیارد",af:1,dev:"WhatsApp LLC",x:"پیام‌رسان محبوب جهانی با رمزنگاری سرتاسری، تماس صوتی و تصویری رایگان."},
+{i:"wb",n:"WhatsApp Business",s:"whatsapp",d:"پیام‌رسانی",p:"com.whatsapp.w4b",ic:"https://img.utdstc.com/icon/efd/a40/efda404ef9b6e8705607338c934cd1a6f939f16636f89cf1b245ecbca8e51269:600",c:"128C7E",r:4.7,sz:52,dl:"+۱ میلیارد",dev:"WhatsApp LLC",x:"نسخه کسب‌وکار واتساپ با کاتالوگ محصولات و پیام خوش‌آمدگویی خودکار."},
+{i:"t",n:"Telegram",s:"telegram",d:"پیام‌رسانی",p:"org.telegram.messenger",ic:"https://img.utdstc.com/icon/ae1/12a/ae112a2a5bdd9cf7a6fd50b88855b5330bdccf2c552b13ab4d9b59d9369a01cc:600",c:"0088CC",r:4.8,sz:44,dl:"+۱ میلیارد",af:1,dev:"Telegram FZ-LLC",x:"پیام‌رسان سریع و امن ابری با کانال‌ها، گروه‌ها و ارسال فایل‌های حجیم."},
+{i:"im",n:"imo",s:"imo",d:"پیام‌رسانی",p:"com.imo.android.imoim",ic:"https://img.utdstc.com/icon/49d/79f/49d79fe497b0098236eb35bdc7ef9536aa6ee3153e3a4bca293d191db98bc0c1:600",c:"FF7A00",r:4.4,sz:34,dl:"+۱ میلیارد",af:1,dev:"imo.im",x:"پیام‌رسان سبک با تماس ویدیویی پایدار حتی روی اینترنت ضعیف."},
+{i:"sg",n:"Signal",s:"signal",d:"پیام‌رسانی",p:"org.thoughtcrime.securesms",ic:"https://img.utdstc.com/icon/ec5/cd7/ec5cd792a3d82e97e305b7e403e7c1840a8e877d294aabf1cbed446543cea462:600",c:"3A76F0",r:4.7,sz:51,dl:"+۱۰۰ میلیون",dev:"Signal Foundation",x:"پیام‌رسان فوق‌امن و متن‌باز با حریم خصوصی کامل."},
+{i:"dc",n:"Discord",s:"discord",d:"پیام‌رسانی",p:"com.discord",ic:"https://img.utdstc.com/icon/5ed/010/5ed01047ff16ea45ec92a448cd98f0a807eeca466da7c176a1b2b5f2ca8deb66:600",c:"5865F2",r:4.5,sz:74,dl:"+۵۰۰ میلیون",dev:"Discord Inc.",x:"ارتباط صوتی، متنی و سرورهای گیمینگ و آموزشی."},
+{i:"cg",n:"ChatGPT",s:"openai",d:"هوش مصنوعی",p:"com.openai.chatgpt",ic:"https://img.utdstc.com/icon/408/d5a/408d5a69c561fb2567fc0325d1304122ac81509d6167b2c3080421e3d5a20f44:600",c:"10A37F",r:4.9,sz:36,dl:"+۵۰۰ میلیون",af:1,dev:"OpenAI",x:"دستیار هوش مصنوعی OpenAI برای پرسش، ترجمه، نگارش و برنامه‌نویسی."},
+{i:"gn",n:"Google Gemini",s:"googlegemini",d:"هوش مصنوعی",p:"com.google.android.apps.bard",ic:"https://img.utdstc.com/icon/6cc/5d4/6cc5d4e2742ec486f656d2d8f1a1fecefc44bc56e60e5f4a43876570d455a02a:600",c:"4285F4",r:4.6,sz:24,dl:"+۱۰۰ میلیون",dev:"Google LLC",x:"دستیار هوش مصنوعی گوگل برای تولید متن، ایده و خلاصه‌سازی."},
+{i:"cl",n:"Claude",s:"claude",d:"هوش مصنوعی",p:"com.anthropic.claude",ic:"https://img.utdstc.com/icon/f06/c8d/f06c8dd977118107909fd81a376fed319f134df8674bfc329b9dd7a4d8b01098:600",c:"D97757",r:4.8,sz:28,dl:"+۱۰ میلیون",dev:"Anthropic",x:"دستیار هوش مصنوعی دقیق برای نگارش فارسی، تحلیل و کدنویسی."},
+{i:"andee",n:"اندی",d:"هوش مصنوعی",c:"7C3AED",r:4.6,sz:18,dl:"+۱۰۰ هزار",u:"https://github.com/kyanoosh27993/andee/releases/latest",x:"دستیار هوش مصنوعی فارسی متن‌باز.",dev:"kyanoosh27993"},
+{i:"pv",n:"Proton VPN",s:"protonvpn",d:"امنیت",p:"ch.protonvpn.android",ic:"https://img.utdstc.com/icon/00b/6d5/00b6d5cc4c624da15854d93a953c21b1d15ea40bfb4b8a1400e8e1abed363fd2:600",c:"6D4AFF",r:4.7,sz:33,dl:"+۵۰ میلیون",af:1,dev:"Proton AG",x:"VPN رایگان و امن سوئیسی بدون محدودیت حجم."},
+{i:"cf",n:"1.1.1.1 + WARP",s:"cloudflare",d:"امنیت",p:"com.cloudflare.onedotonedotonedotone",ic:"https://img.utdstc.com/icon/55c/8b5/55c8b54149bcae235adc0fa4fce3e7fb8cd24f419a725d53a500dc6aca20dd07:600",c:"F38020",r:4.6,sz:29,dl:"+۱۰۰ میلیون",af:1,dev:"Cloudflare",x:"افزایش سرعت اینترنت و عبور ایمن از محدودیت‌های DNS."},
+{i:"ob",n:"Orbot (Tor)",s:"torproject",d:"امنیت",p:"org.torproject.android",ic:"https://image.winudf.com/v2/image1/b3JnLnRvcnByb2plY3QuYW5kcm9pZC50dl9pY29uXzE2MjY0ODk3NDBfMDg1/icon.png?w=184&fakeurl=1",c:"7D4698",r:4.5,sz:38,dl:"+۱۰ میلیون",dev:"The Tor Project",x:"ابزار دسترسی آزاد به اینترنت از طریق شبکه امن تور."},
+{i:"i",n:"Instagram",s:"instagram",d:"شبکه اجتماعی",p:"com.instagram.android",ic:"https://img.utdstc.com/icon/847/f33/847f33af27bea889ccaa9b1d25135b42ff5bb590297182d0983afb7304d96884:600",c:"E4405F",r:4.5,sz:68,dl:"+۵ میلیارد",dev:"Meta Platforms",x:"اشتراک عکس، ویدیو و صفحات آموزشی و کسب‌وکار."},
+{i:"f",n:"Facebook",s:"facebook",d:"شبکه اجتماعی",p:"com.facebook.katana",ic:"https://cdn.aptoide.com/imgs/3/a/3/3a358df023050199d97d4ee04ca27f00_icon.png",c:"1877F2",r:4.3,sz:76,dl:"+۵ میلیارد",dev:"Meta Platforms",x:"شبکه اجتماعی بزرگ جهان برای ارتباط، گروه‌ها و اخبار."},
+{i:"ch",n:"Google Chrome",s:"googlechrome",d:"مرورگر",p:"com.android.chrome",ic:"https://img.utdstc.com/icon/ebf/41a/ebf41a1430ab9f8fa8ca53efa714d052f5612e9c60b63b020f267ff4a9c7962d:600",c:"4285F4",r:4.5,sz:58,dl:"+۱۰ میلیارد",dev:"Google LLC",x:"مرورگر سریع و امن وب."},
+{i:"fx",n:"Firefox",s:"firefox",d:"مرورگر",p:"org.mozilla.firefox",ic:"https://img.utdstc.com/icon/f8a/1c9/f8a1c9c8fe396386fb02f632f929884ad2d3e47fc7b9a961d1e72ffce9528989:600",c:"FF7139",r:4.6,sz:78,dl:"+۱۰۰ میلیون",dev:"Mozilla",x:"مرورگر سریع با تمرکز بر حریم خصوصی و افزونه‌ها."},
+{i:"ooma",n:"اوما",d:"سلامت",c:"E91E63",r:4.7,sz:26,dl:"+۱ میلیون",u:"https://cdn12.git.ir/ooma/ooma-1.14.9.apk",x:"اپلیکیشن سلامت بانوان و تقویم پزشکی.",dev:"Ooma"},
+{i:"p",n:"PUBG Mobile",s:"pubg",d:"بازی",p:"com.tencent.ig",ic:"https://img.utdstc.com/icon/f39/58f/f3958fd8814bbe41a967f6aaab3ec533396d9b39b9684cb003cdf75461889bdd:600",c:"F5A623",r:4.6,sz:980,dl:"+۵۰۰ میلیون",dev:"Level Infinite",x:"بازی بتل‌رویال محبوب و پرطرفدار در افغانستان.",g:1},
+{i:"ff",n:"Free Fire",s:"freefire",d:"بازی",p:"com.dts.freefireth",ic:"https://img.utdstc.com/icon/3ea/411/3ea411a52163f529f9fd262a33888a8d7ce042257858327977cc051f2b1a580b:600",c:"FF6B00",r:4.5,sz:420,dl:"+۱ میلیارد",dev:"Garena International",x:"بازی بتل‌رویال سریع و سبک مناسب همه گوشی‌ها.",g:1},
+{i:"lk",n:"Ludo King",d:"بازی",p:"com.ludo.king",ic:"https://cdn.aptoide.com/imgs/6/3/c/63cd921622f36db9c10ec770783bb243_icon.png",c:"2563EB",r:4.6,sz:258,dl:"+۱ میلیارد",dev:"Gametion",x:"بازی محبوب لودو (تخته‌نرد) آنلاین و آفلاین با خانواده و دوستان.",g:1},
+{i:"coc",n:"Clash of Clans",d:"بازی",p:"com.supercell.clashofclans",c:"D97706",r:4.7,sz:650,dl:"+۵۰۰ میلیون",dev:"Supercell",x:"بازی استراتژیک ساخت دهکده، کلن‌ها و نبردهای آنلاین.",g:1},
+{i:"ss",n:"Subway Surfers",d:"بازی",p:"com.kiloo.subwaysurf",c:"0EA5E9",r:4.7,sz:265,dl:"+۱ میلیارد",dev:"SYBO Games",x:"بازی دویدن بی‌نهایت محبوب و آفلاین مناسب همه سنین.",g:1},
+{i:"mc",n:"Minecraft",s:"minecraft",d:"بازی",p:"com.mojang.minecraftpe",ic:"https://img.utdstc.com/icon/e3d/d5a/e3dd5a81fd95b520f2e78b023abd4d1ad293f7d9346580739d268ff8b12445ba:600",c:"62B47A",r:4.7,sz:310,dl:"+۵۰ میلیون",dev:"Mojang",x:"بازی خلاقانه ساخت و ساز و ماجراجویی.",g:1}
+];
+
+const SEED_CUSTOM = [];
+const SEED_HIDDEN = [];
+
+const BAD_WORDS=["porn","sex","xxx","18+","nsfw","onlyfans","tinder","bumble","casino","betting","gambling","nude","adult","dating","strip","سکس","پورن","مبتذل","غیراخلاقی","قمار","شرطبندی","شرط‌بندی","دوستیابی","همسریابی","لخت","شهوانی","سکسی","بی‌حجابی"];
+const isCleanText=s=>{const t=String(s||"").toLowerCase();return !BAD_WORDS.some(w=>t.includes(w))};
+
+const SVG_FB={
+  sh:`<svg viewBox="0 0 64 64"><defs><linearGradient id="shg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00B4FF"/><stop offset="1" stop-color="#0052FF"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#shg)"/><circle cx="20" cy="32" r="5" fill="#fff"/><circle cx="43" cy="20" r="5" fill="#fff"/><circle cx="43" cy="44" r="5" fill="#fff"/><path stroke="#fff" stroke-width="4" stroke-linecap="round" d="M24 30l15-8M24 34l15 8"/></svg>`,
+  aib:`<svg viewBox="0 0 64 64"><defs><linearGradient id="aibg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0D9488"/><stop offset="1" stop-color="#0F4C81"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#aibg)"/><path fill="#fff" d="M32 14 14 24v4h36v-4L32 14Zm-14 18h6v14h-6V32Zm11 0h6v14h-6V32Zm11 0h6v14h-6V32ZM12 48h40v4H12v-4Z"/></svg>`,
+  sf:`<svg viewBox="0 0 64 64"><defs><linearGradient id="sfg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10B981"/><stop offset="1" stop-color="#047857"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#sfg)"/><circle cx="32" cy="32" r="16" fill="none" stroke="#FDE047" stroke-width="3.5"/><path fill="#fff" d="M33.5 21v2.3c2.8.5 4.7 2.2 5 4.7h-3.2c-.3-1.2-1.3-2-2.9-2-1.7 0-2.7.7-2.7 1.8 0 1.1.9 1.6 3.3 2.2 3.3.8 5.5 2 5.5 5 0 2.6-2 4.4-5 4.9V42h-2.8v-2.1c-3.1-.5-5.2-2.3-5.4-5h3.2c.3 1.4 1.5 2.3 3.4 2.3 1.9 0 2.9-.8 2.9-1.9 0-1.1-.8-1.7-3.4-2.3-3.2-.8-5.3-2-5.3-4.9 0-2.5 1.9-4.3 4.8-4.8V21h2.6Z"/></svg>`,
+  eb:`<svg viewBox="0 0 64 64"><defs><linearGradient id="ebg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0EA5E9"/><stop offset="1" stop-color="#0369A1"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#ebg)"/><path fill="#FACC15" d="M35 12 19 35h11l-3 17 18-24H33l2-16Z"/></svg>`,
+  ac:`<svg viewBox="0 0 64 64"><defs><linearGradient id="acg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16A34A"/><stop offset="1" stop-color="#14532D"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#acg)"/><rect x="14" y="17" width="36" height="33" rx="6" fill="#fff"/><rect x="14" y="17" width="36" height="10" rx="4" fill="#DC2626"/><text x="32" y="43" text-anchor="middle" fill="#14532D" font-size="16" font-weight="700" font-family="Vazirmatn,sans-serif">۱۴۰۵</text></svg>`,
+  ll:`<svg viewBox="0 0 64 64"><defs><linearGradient id="llg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FB923C"/><stop offset="1" stop-color="#EA580C"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#llg)"/><path fill="#fff" d="M21 20h22l3 26H18l3-26Zm5 0a6 6 0 0 1 12 0h-3a3 3 0 0 0-6 0h-3Z"/></svg>`,
+  rta:`<svg viewBox="0 0 64 64"><defs><linearGradient id="rtag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1D4ED8"/><stop offset="1" stop-color="#1E3A8A"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#rtag)"/><rect x="14" y="21" width="36" height="24" rx="5" fill="#fff"/><path fill="#DC2626" d="M28 27v12l11-6-11-6Z"/><path stroke="#FACC15" stroke-width="3" stroke-linecap="round" d="M25 14l7 7 7-7"/></svg>`,
+  kn1:`<svg viewBox="0 0 64 64"><defs><linearGradient id="k1g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14B8A6"/><stop offset="1" stop-color="#0F766E"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#k1g)"/><path fill="#fff" d="M32 16 12 25l20 9 20-9-20-9Zm-12 13v11c0 4 5.4 7 12 7s12-3 12-7V29l-12 5.4L20 29Z"/></svg>`,
+  kn2:`<svg viewBox="0 0 64 64"><defs><linearGradient id="k2g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B82F6"/><stop offset="1" stop-color="#1D4ED8"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#k2g)"/><rect x="16" y="15" width="32" height="34" rx="4" fill="#fff"/><path fill="#2563EB" d="M22 24h20v3H22zm0 7h14v3H22zm17 11-5-5 2.2-2.2 2.8 2.8 5.8-5.8L47 34l-8 8Z"/></svg>`,
+  coc:`<svg viewBox="0 0 64 64"><defs><linearGradient id="cocg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F59E0B"/><stop offset="1" stop-color="#B91C1C"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#cocg)"/><path fill="#FFFBEB" d="M32 13l15 6v13c0 10-6.5 17-15 20-8.5-3-15-10-15-20V19l15-6Z"/><path fill="#DC2626" d="M32 18l10 4v10c0 7-4 12-10 14.5-6-2.5-10-7.5-10-14.5V22l10-4Z"/><path d="M25 26l14 14m0-14L25 40" stroke="#FDE047" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+  ss:`<svg viewBox="0 0 64 64"><defs><linearGradient id="ssg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#38BDF8"/><stop offset="1" stop-color="#2563EB"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#ssg)"/><path fill="#FACC15" stroke="#1E293B" stroke-width="2" d="M36 12 20 34h12l-4 18 16-22H32l4-18Z"/></svg>`,
+  ooma:`<svg viewBox="0 0 64 64"><defs><linearGradient id="oomg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F43F5E"/><stop offset="1" stop-color="#BE185D"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#oomg)"/><path fill="#fff" d="M32 48s-14-8.5-14-19a8.5 8.5 0 0 1 14-6.4A8.5 8.5 0 0 1 46 29c0 10.5-14 19-14 19Z"/></svg>`,
+  andee:`<svg viewBox="0 0 64 64"><defs><linearGradient id="andg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#4F46E5"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#andg)"/><path fill="#fff" d="M32 13l4.5 14.5L51 32l-14.5 4.5L32 51l-4.5-14.5L13 32l14.5-4.5L32 13Z"/></svg>`,
+  az:`<svg viewBox="0 0 64 64"><defs><linearGradient id="azg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00529B"/><stop offset="1" stop-color="#0284C7"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#azg)"/><rect x="13" y="20" width="38" height="24" rx="5" fill="#fff"/><rect x="13" y="26" width="38" height="5" fill="#F59E0B"/><circle cx="42" cy="37" r="3" fill="#00529B"/></svg>`,
+  sl:`<svg viewBox="0 0 64 64"><defs><linearGradient id="slg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0EA5E9"/><stop offset="1" stop-color="#0369A1"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#slg)"/><path fill="#fff" d="M22 44c0-9 5-14 10-14s10 5 10 14h-5c0-6-2.5-9-5-9s-5 3-5 9h-5Z"/><circle cx="32" cy="21" r="6" fill="#FDE047"/></svg>`
+};
+
+const CAT_COLORS={"مالی و بانکی":"#059669","خدمات و خرید":"#F97316","سیم‌کارت و مخابرات":"#0284C7","لانچر":"#6366F1","گالری و عکس":"#EC4899","مدیریت فایل":"#0EA5E9","پیام‌رسانی":"#01875F","ابزار":"#0284C7","هوش مصنوعی":"#7C3AED","امنیت":"#4F46E5","آموزش و دینی":"#16A34A","رسانه":"#EA4335","شبکه اجتماعی":"#E4405F","بازی":"#F59E0B","نقشه و سفر":"#0D9488","مرورگر":"#2563EB","سلامت":"#DB2777"};
+const ALL_CATS=Object.keys(CAT_COLORS);
+const TRENDING=["Zapya","MX Player","eBreshna","HesabPay","Sarafiy","Nova Launcher","Files by Google","Truecaller","PUBG"];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+const dlUrl=a=>a.u?a.u:`https://d.apkpure.net/b/APK/${a.p}?version=latest`;
+const toast=m=>{const x=$("#toast");x.textContent=m;x.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>x.classList.remove("on"),2100)};
+const hasNative=()=>!!(window.OpenAppNative&&typeof window.OpenAppNative.downloadAndInstall==="function"&&typeof window.OpenAppNative.installLastApk==="function");
+
+function showMsg(title, body, extraHtml=""){
+  $("#msgModal").innerHTML=`
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+      <h3>${esc(title)}</h3>
+      <button class="btn sm sec-btn" data-closem="msgModalBg">✕</button>
+    </div>
+    <p style="margin:0 0 12px;font-size:14px">${esc(body)}</p>
+    ${extraHtml}
+    <button class="btn sec-btn" data-closem="msgModalBg">متوجه شدم</button>`;
+  $("#msgModalBg").classList.add("on");
+}
+
+function checkNet(){
+  const on=navigator.onLine!==false;
+  $("#netOff").classList.toggle("on",!on);
+  return on;
+}
+
+function isMissingNativeDownloadBridge(){
+  if(hasNative())return false;
+  const ua=navigator.userAgent||"";
+  const isAndroid=/Android/i.test(ua);
+  if(isAndroid&&/; wv\)/i.test(ua))return true;
+  if(isAndroid&&!/Chrome\/|EdgA\/|OPR\/|Firefox\//i.test(ua))return true;
+  return false;
+}
+
+function showNativeRequiredNotice(fallbackUrl){
+  showMsg(
+    "نسخه مستقل Open App لازم است",
+    "دانلود و نصب مستقیم APK فقط در نسخه اندرویدی Open App فعال است. این صفحه در حالت مرورگر یا WebView بدون اتصال بومی، فایل را به مرورگر دیگری منتقل نمی‌کند.",
+    `<div class="row-card" style="font-size:12px">برای دانلود داخل برنامه، Open App را از فایل APK رسمی خودش اجرا کنید. پس از دانلود، نصب فقط با تأیید سیستم اندروید انجام می‌شود.</div>`
+  );
+}
+
+function imgFb(el,id){
+  el.onerror=null;
+  const a=getAllRaw().find(x=>x.i===id);if(!a)return;
+  if(SVG_FB[id]){el.parentNode.innerHTML=SVG_FB[id];return}
+  if(a.s&&!el.classList.contains("mono")){
+    el.classList.add("mono");
+    el.src=`https://cdn.simpleicons.org/${a.s}/${a.c||"555"}`;
+    el.onerror=()=>{el.onerror=null;el.parentNode.innerHTML=badgeSvg(a)};
+    return;
+  }
+  el.parentNode.innerHTML=badgeSvg(a);
+}
+function badgeSvg(a){
+  const col=a.c||"01875F";
+  return `<svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#${col}"/><text x="32" y="41" text-anchor="middle" fill="#fff" font-size="28" font-weight="700" font-family="Vazirmatn,sans-serif">${esc((a.n||"?").charAt(0))}</text></svg>`;
+}
+function icon(a){
+  if(a.ic)return `<img src="${a.ic}" alt="${esc(a.n)}" loading="lazy" referrerpolicy="no-referrer" onerror="imgFb(this,'${a.i}')">`;
+  if(SVG_FB[a.i])return SVG_FB[a.i];
+  if(a.s)return `<img class="mono" src="https://cdn.simpleicons.org/${a.s}/${a.c||"555"}" alt="${esc(a.n)}" loading="lazy" onerror="imgFb(this,'${a.i}')">`;
+  return badgeSvg(a);
+}
+
+let WL=new Set(),DL=[],REV={},THEME="auto",SAFE=true,PROXY_URL="";
+let CUSTOM_APPS=[],PENDING=[],HIDE_IDS=new Set(SEED_HIDDEN),AF_ADD=new Set(),PM_PIN="1234",pmUnlocked=false;
+let pg="apps",sub="foryou",topf="all",term="",opn=null,cat="",libTab="dl",devFilter="",pickStars=5,CLEAN_HTML="";
+let DL_PROG=null,dlTimer=null,dlAbort=null;
+
+function loadState(){
+  try{
+    const b=JSON.parse(localStorage.getItem("apphouse_wl")||"[]");if(Array.isArray(b))WL=new Set(b);
+    const c=JSON.parse(localStorage.getItem("apphouse_dl")||"[]");if(Array.isArray(c))DL=c;
+    const d=JSON.parse(localStorage.getItem("apphouse_rev")||"{}");if(d&&typeof d==="object")REV=d;
+    const ca=JSON.parse(localStorage.getItem("apphouse_custom")||"[]");if(Array.isArray(ca))CUSTOM_APPS=ca;
+    const pn=JSON.parse(localStorage.getItem("apphouse_pend")||"[]");if(Array.isArray(pn))PENDING=pn;
+    const hd=JSON.parse(localStorage.getItem("apphouse_hide")||"null");if(Array.isArray(hd))HIDE_IDS=new Set(hd);
+    const af=JSON.parse(localStorage.getItem("apphouse_af")||"[]");if(Array.isArray(af))AF_ADD=new Set(af);
+    THEME=localStorage.getItem("apphouse_th")||"auto";
+    SAFE=localStorage.getItem("apphouse_safe")!=="0";
+    PM_PIN=localStorage.getItem("apphouse_pin")||"1234";
+    PROXY_URL=localStorage.getItem("apphouse_proxy")||"";
+  }catch{}
+}
+function saveState(){
+  try{
+    localStorage.setItem("apphouse_wl",JSON.stringify([...WL]));
+    localStorage.setItem("apphouse_dl",JSON.stringify(DL));
+    localStorage.setItem("apphouse_rev",JSON.stringify(REV));
+    localStorage.setItem("apphouse_custom",JSON.stringify(CUSTOM_APPS));
+    localStorage.setItem("apphouse_pend",JSON.stringify(PENDING));
+    localStorage.setItem("apphouse_hide",JSON.stringify([...HIDE_IDS]));
+    localStorage.setItem("apphouse_af",JSON.stringify([...AF_ADD]));
+    localStorage.setItem("apphouse_th",THEME);
+    localStorage.setItem("apphouse_safe",SAFE?"1":"0");
+    localStorage.setItem("apphouse_pin",PM_PIN);
+    localStorage.setItem("apphouse_proxy",PROXY_URL);
+  }catch{}
+}
+
+function getAllRaw(){
+  const map=new Map();
+  [...A,...SEED_CUSTOM,...CUSTOM_APPS].forEach(x=>{
+    const itemCopy={...x};
+    if(AF_ADD.has(itemCopy.i))itemCopy.af=1;
+    map.set(itemCopy.i,itemCopy);
+  });
+  return [...map.values()];
+}
+function getCatalog(){
+  return getAllRaw().filter(x=>!HIDE_IDS.has(x.i)&&(!SAFE||isCleanText(x.n+x.x+x.d)));
+}
+
+function applyTheme(){
+  if(THEME==="auto")document.documentElement.removeAttribute("data-theme");
+  else document.documentElement.setAttribute("data-theme",THEME);
+  document.querySelectorAll("#themeSeg button").forEach(b=>b.classList.toggle("on",b.dataset.th===THEME));
+  $("#safeBadge").style.display=SAFE?"inline-block":"none";
+}
+
+function getRating(a){
+  const list=REV[a.i]||[];
+  if(!list.length)return a.r||4.5;
+  const base=(a.r||4.5)*4;
+  const sum=list.reduce((t,v)=>t+v.s,0);
+  return +((base+sum)/(4+list.length)).toFixed(1);
+}
+
+window.onNativeDlProgress=function(pct,loadedMb,totalMb,remSec,done){
+  if(!DL_PROG)return;
+  DL_PROG.pct=pct;
+  DL_PROG.loaded=loadedMb;
+  if(totalMb>0)DL_PROG.total=totalMb;
+  DL_PROG.rem=remSec;
+  DL_PROG.done=!!done;
+  if(done){
+    DL_PROG.paused=false;
+    toast(`دانلود «${DL_PROG.name}» تکمیل شد ✓`);
+  }
+  updateDlBar();
+};
+
+window.onNativeDlError=function(title,msg,fallbackUrl){
+  if(DL_PROG){DL_PROG.paused=true;updateDlBar()}
+  showMsg(title,msg);
+};
+
+window.handleBackPress=function(){
+  const openModal=["msgModalBg","devModalBg","pmModalBg","modalBg"].find(id=>$("#"+id).classList.contains("on"));
+  if(openModal){$("#"+openModal).classList.remove("on");return true}
+  if(opn){opn=null;render();return true}
+  if(devFilter){devFilter="";render();return true}
+  if(term){term="";$("#q").value="";render();return true}
+  if(pg!=="apps"){pg="apps";render();scrollTo(0,0);return true}
+  return false;
+};
+
+function beginDownload(a){
+  if(!checkNet()){
+    showMsg("اتصال اینترنت قطع است","برای دانلود برنامه، ابتدا اینترنت (وای‌فای یا دیتای موبایل) گوشی خود را روشن کنید.");
+    return;
+  }
+  // APK downloads are permitted only through the native Android bridge.
+  // Never fall back to Chrome, iframe, fake timers, or browser fetch.
+  if(!hasNative()){
+    showNativeRequiredNotice("");
+    return;
+  }
+  const url=dlUrl(a);
+  clearInterval(dlTimer);
+  DL_PROG={
+    id:a.i,app:a,name:a.n,rawUrl:url,fileName:`${a.p||a.i}.apk`,
+    mode:"native",pct:0,loaded:0,total:0,loadedBytes:0,totalBytes:0,
+    rem:0,paused:false,done:false,blobUrl:null
+  };
+  updateDlBar();
+  try{
+    window.OpenAppNative.downloadAndInstall(url,a.n,DL_PROG.fileName);
+  }catch(e){
+    DL_PROG=null;
+    updateDlBar();
+    showMsg("اتصال به دانلودکننده اندروید برقرار نشد","این نسخه باید به‌صورت APK مستقل نصب و اجرا شود؛ فایل HTML در Chrome نمی‌تواند دانلود بومی انجام دهد.");
+  }
+}
+
+function handleInAppInstall(){
+  if(!DL_PROG)return;
+  if(hasNative()&&typeof window.OpenAppNative.installLastApk==="function"){
+    window.OpenAppNative.installLastApk(DL_PROG.fileName);
+    return;
+  }
+  showNativeRequiredNotice(DL_PROG.rawUrl);
+  return;
+}
+
+function togglePauseDl(){
+  if(DL_PROG&&DL_PROG.done)beginDownload(DL_PROG.app);
+}
+
+function cancelDl(){
+  clearInterval(dlTimer);
+  if(DL_PROG&&DL_PROG.mode==="native"&&window.OpenAppNative.cancelDownload)window.OpenAppNative.cancelDownload();
+  DL_PROG=null;
+  updateDlBar();
+  toast("دانلود لغو شد");
+}
+
+function updateDlBar(){
+  const bar=$("#dlBar");
+  if(!DL_PROG){
+    bar.classList.remove("on");
+    document.querySelectorAll("[data-dlbtn]").forEach(el=>{
+      el.classList.remove("busy","paused");
+      el.textContent=el.classList.contains("dl-mini")?"دانلود ↓":"دانلود مستقیم APK ↓";
+    });
+    return;
+  }
+  bar.classList.add("on");
+  $("#dlTitle").textContent=DL_PROG.name;
+  $("#dlPct").textContent=DL_PROG.total>0?fa(DL_PROG.pct)+"٪":"—";
+  $("#dlFill").style.width=(DL_PROG.total>0?DL_PROG.pct:0)+"%";
+  $("#dlFill").classList.toggle("paused",!!DL_PROG.paused);
+  const pBtn=$("#dlPauseBtn"),iBtn=$("#dlInstallBtn");
+  if(DL_PROG.done){
+    $("#dlMeta").textContent=`دانلود کامل شد (${fa(Number(DL_PROG.total).toFixed(1))} MB) · آماده نصب ✓`;
+    pBtn.style.display="inline-flex";
+    pBtn.textContent="دانلود مجدد ↻";
+    iBtn.style.display="inline-flex";
+  }else{
+    const loaded=Number(DL_PROG.loaded||0).toFixed(1);
+    const total=Number(DL_PROG.total||0).toFixed(1);
+    $("#dlMeta").textContent=DL_PROG.total>0?`دریافت واقعی: ${fa(loaded)} از ${fa(total)} مگابایت`:`در حال دریافت از سرور اندروید · حجم کل هنوز مشخص نیست`;
+    pBtn.style.display="none";
+    iBtn.style.display="none";
+  }
+  document.querySelectorAll("[data-dlbtn]").forEach(el=>{
+    const id=el.dataset.dlbtn;
+    el.classList.remove("busy","paused");
+    if(id===DL_PROG.id&&!DL_PROG.done){
+      el.classList.add("busy");
+      el.textContent=el.classList.contains("dl-mini")?"در حال دریافت…":"در حال دانلود واقعی…";
+    }else if(id===DL_PROG.id&&DL_PROG.done){
+      el.textContent=el.classList.contains("dl-mini")?"نصب ✓":"آماده نصب — نصب برنامه 📲";
+    }else{
+      el.textContent=el.classList.contains("dl-mini")?"دانلود ↓":"دانلود مستقیم APK ↓";
+    }
+  });
+}
+
+function card(a){
+  const r=getRating(a);
+  return `<button class="card" data-open="${a.i}"><div class="icon">${icon(a)}</div><div class="name">${esc(a.n)}</div><div class="sub">${a.d} · ★ ${fa(r)}</div></button>`;
+}
+
+function item(a,rank){
+  const r=getRating(a);
+  const s=`${a.d} · ★ ${fa(r)} · ${fa(a.sz||32)} مگابایت`;
+  const cur=DL_PROG&&DL_PROG.id===a.i&&!DL_PROG.done;
+  const done=DL_PROG&&DL_PROG.id===a.i&&DL_PROG.done;
+  const cls=cur?(DL_PROG.paused?" paused":" busy"):"";
+  const txt=cur?(DL_PROG.paused?`توقف ${fa(DL_PROG.pct)}٪`:`${fa(DL_PROG.pct)}٪`):(done?"نصب ✓":"دانلود ↓");
+  return `<div class="item">
+    <button class="item-open" data-open="${a.i}">
+      ${rank?`<span class="rank">${fa(rank)}</span>`:""}
+      <div class="icon">${icon(a)}</div>
+      <div class="info"><div class="name">${esc(a.n)}</div><div class="sub">${s}</div></div>
+    </button>
+    <button type="button" class="dl-mini${cls}" data-dlbtn="${a.i}" data-dltrack="${a.i}">${txt}</button>
+  </div>`;
+}
+
+function det(a){
+  const r=getRating(a),revs=(REV[a.i]||[]).filter(rv=>!SAFE||isCleanText(rv.tx));
+  const isWl=WL.has(a.i);
+  const CAT=getCatalog();
+  const sim=CAT.filter(x=>x.i!==a.i&&x.d===a.d).slice(0,6);
+  const cur=DL_PROG&&DL_PROG.id===a.i&&!DL_PROG.done;
+  const done=DL_PROG&&DL_PROG.id===a.i&&DL_PROG.done;
+  const bTxt=cur?(DL_PROG.paused?`متوقف شد (${fa(DL_PROG.pct)}٪) — ادامه ▶`:`در حال دانلود ${fa(DL_PROG.pct)}٪ (${fa(DL_PROG.rem)} ثانیه مانده)`):(done?"آماده نصب — نصب برنامه 📲":"دانلود مستقیم APK ↓");
+  const bars=[5,4,3,2,1].map(st=>{
+    const pct=st===5?74:st===4?17:st===3?5:st===2?2:2;
+    return `<div class="bar-row"><span>${fa(st)}</span><div class="bar-tr"><div class="bar-fl" style="width:${pct}%"></div></div></div>`;
+  }).join("");
+  return `<div class="det-top">
+    <button class="back" data-back aria-label="بازگشت">→</button>
+    <div>
+      <button class="ic-btn${isWl?" on":""}" data-wl="${a.i}" title="نشان کردن در علاقه‌مندی‌ها">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="${isWl?"currentColor":"none"}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+      </button>
+      <button class="ic-btn" data-share="${a.i}" title="اشتراک‌گذاری">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.59 13.51l6.83 3.98M15.41 6.51l-6.82 3.98"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="det">
+    <div class="dh">
+      <div class="icon">${icon(a)}</div>
+      <div style="flex:1">
+        <h1>${esc(a.n)}</h1>
+        <button class="dev" data-dev="${esc(a.dev||"ناشر رسمی")}">${esc(a.dev||"ناشر رسمی")}</button>
+        <div class="sub">رایگان · تاییدشده اخلاقی ✓</div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>${fa(r)} ★</b><span>${fa(1240+revs.length)} نظر</span></div>
+      <div class="stat"><b>${fa(a.sz||32)} MB</b><span>حجم فایل</span></div>
+      <div class="stat"><b>${a.g?"+۱۲":"+۳"}</b><span>رده سنی</span></div>
+      <div class="stat"><b>${a.dl||"+۱ میلیون"}</b><span>دانلود</span></div>
+    </div>
+    <div>
+      <button type="button" class="btn" data-dlbtn="${a.i}" data-dltrack="${a.i}">${bTxt}</button>
+    </div>
+    <div class="box">
+      <div class="box-title">درباره این برنامه</div>
+      <p style="margin:0 0 10px;font-size:14px">${esc(a.x)}</p>
+      <div class="chips" style="padding:0"><button class="chip" data-catjump="${esc(a.d)}">${esc(a.d)}</button>${a.p?`<span class="chip">شناسه: ${esc(a.p)}</span>`:""}</div>
+    </div>
+    <div class="box">
+      <div class="box-title">ایمنی داده‌ها و فیلتر اخلاقی</div>
+      <div class="sub">${a.u?"لینک دریافت ثبت‌شده برای این برنامه.":"لینک دریافت از منبع ثبت‌شده؛ اصالت فایل و مجوز توزیع باید از ناشر تأیید شود."}</div>
+    </div>
+    <div class="box">
+      <div class="box-title">امتیازها و نظرات</div>
+      <div class="rate-wrap">
+        <div class="rate-big"><b>${fa(r)}</b><div class="sub">از ۵ ستاره</div></div>
+        <div class="bars">${bars}</div>
+      </div>
+      <div class="stars-pick" id="starsPick">${[1,2,3,4,5].map(n=>`<button type="button" data-star="${n}" class="${n<=pickStars?"on":""}">★</button>`).join("")}</div>
+      <input class="inp" id="revTxt" placeholder="نظر خود را درباره این برنامه بنویسید...">
+      <button class="btn sm" data-addrev="${a.i}">ثبت نظر</button>
+      ${revs.length?`<div style="margin-top:10px">${revs.map(rv=>`<div class="rev-item"><b>${"★".repeat(rv.s)}</b> · <span class="sub">${rv.dt}</span><div>${esc(rv.tx)}</div></div>`).join("")}</div>`:`<div class="sub" style="margin-top:10px">هنوز نظری برای این برنامه ثبت نشده است.</div>`}
+    </div>
+    ${sim.length?`<div class="sec" style="padding:10px 0 6px">برنامه‌های مشابه</div><div class="car" style="padding:2px 0 10px">${sim.map(card).join("")}</div>`:""}
+  </div>`;
+}
+
+function navIcon(k,act){
+  if(k==="games")return `<svg viewBox="0 0 24 24" width="22" height="22" fill="${act?"currentColor":"none"}" stroke="currentColor" stroke-width="1.8"><path d="M6 12h4M8 10v4m7-2h.01M17 10h.01"/><path d="M6.5 6h11a4.5 4.5 0 0 1 4.4 5.4l-.8 4.2a3 3 0 0 1-5.3 1.3L14 14h-4l-1.8 2.9a3 3 0 0 1-5.3-1.3l-.8-4.2A4.5 4.5 0 0 1 6.5 6Z"/></svg>`;
+  if(k==="apps")return `<svg viewBox="0 0 24 24" width="22" height="22" fill="${act?"currentColor":"none"}" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>`;
+  if(k==="search")return `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="${act?"2.4":"1.9"}"><circle cx="11" cy="11" r="7"/><path d="m16 16 5 5"/></svg>`;
+  return `<svg viewBox="0 0 24 24" width="22" height="22" fill="${act?"currentColor":"none"}" stroke="currentColor" stroke-width="1.8"><path d="M5 4h14a1 1 0 0 1 1 1v15l-8-4-8 4V5a1 1 0 0 1 1-1Z"/></svg>`;
+}
+
+function render(){
+  const CAT=getCatalog();
+  $("#clrQ").classList.toggle("on",!!term);
+  const bn=[["games","بازی"],["apps","برنامه"],["search","جستجو"],["mine","کتابخانه"]];
+  $("#bnav").innerHTML=bn.map(([k,l])=>`<button data-nav="${k}" ${pg===k?'aria-current="page"':""}><span class="pill">${navIcon(k,pg===k)}</span><span>${l}</span></button>`).join("");
+  const on=(pg==="apps"||pg==="games")&&!opn&&!term&&!devFilter;
+  $("#tabs").style.display=on?"flex":"none";
+  $("#tabs").innerHTML=on?[["foryou","برای شما"],["top","برترین‌ها"],["cats","دسته‌ها"]].map(([k,l])=>`<button aria-selected="${sub===k}" data-sub="${k}">${l}</button>`).join(""):"";
+  let h="";
+  if(opn){
+    const a=CAT.find(x=>x.i===opn);
+    h=a?det(a):`<div class="empty">این برنامه در دسترس نیست.</div>`;
+  }else if(devFilter){
+    const r=CAT.filter(a=>(a.dev||"ناشر رسمی")===devFilter);
+    const avg=r.length?(r.reduce((t,x)=>t+getRating(x),0)/r.length).toFixed(1):"۴.۵";
+    h=`<div class="box" style="margin:12px 14px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+        <div><b style="font-size:16px">${esc(devFilter)}</b><div class="sub">توسعه‌دهنده تأییدشده · ${fa(r.length)} برنامه · ★ ${fa(avg)}</div></div>
+        <button class="btn sm sec-btn" data-clrdev>بازگشت</button>
+      </div>
+    </div>`+r.map(a=>item(a)).join("");
+  }else if(term){
+    if(SAFE&&!isCleanText(term)){
+      h=`<div class="empty">⚠️ جستجوی عبارات غیراخلاقی یا نامناسب توسط <b>فیلتر پاک Open App</b> مسدود شده است.</div>`;
+    }else{
+      const r=CAT.filter(a=>(a.n+a.d+a.x+(a.dev||"")+(a.p||"")).toLowerCase().includes(term.toLowerCase()));
+      h=r.length?`<div class="sec">نتایج جستجو <small>${fa(r.length)} مورد</small></div>`+r.map(a=>item(a)).join(""):`<div class="empty">نتیجه‌ای برای «${esc(term)}» پیدا نشد.</div>`;
+    }
+  }else if(pg==="search"){
+    const cats=[...new Set(CAT.map(a=>a.d))];
+    h=`<div class="chips">${["",...cats].map(c=>`<button class="chip" aria-pressed="${cat===c}" data-cat="${c}">${c||"✓"}</button>`).join("")}</div>`;
+    if(!cat){
+      h+=`<div class="sec" style="padding-top:6px">جستجوهای داغ در افغانستان</div>
+      <div class="trend-wrap">${TRENDING.map(t=>`<button class="trend-btn" data-trend="${t}"><span>↗</span><span>${t}</span></button>`).join("")}</div>
+      <div class="sec">مرور بر اساس دسته‌بندی</div>
+      <div class="cat-grid">${cats.map(c=>`<button class="cat-card" data-cat="${c}"><span class="cat-dot" style="background:${CAT_COLORS[c]||"#01875F"}">${c.charAt(0)}</span><span><b style="display:block;font-size:14px">${c}</b><span class="sub">${fa(CAT.filter(x=>x.d===c).length)} برنامه</span></span></button>`).join("")}</div>`;
+    }
+    h+=`<div class="sec">${cat||"همه برنامه‌ها و بازی‌ها"}</div>`+CAT.filter(a=>!cat||a.d===cat).map(a=>item(a)).join("");
+  }else if(pg==="mine"){
+    h=`<div class="chips">
+      <button class="chip" aria-pressed="${libTab==="dl"}" data-lib="dl">دانلودهای من (${fa(DL.length)})</button>
+      <button class="chip" aria-pressed="${libTab==="wl"}" data-lib="wl">علاقه‌مندی‌ها (${fa(WL.size)})</button>
+      <button class="chip" aria-pressed="${libTab==="af"}" data-lib="af">ضروری افغانستان</button>
+    </div>`;
+    if(libTab==="dl"){
+      const arr=DL.map(id=>CAT.find(a=>a.i===id)).filter(Boolean);
+      h+=arr.length?arr.map(a=>item(a)).join(""):`<div class="empty">هنوز برنامه‌ای دانلود نکرده‌اید.<br><span class="sub">با زدن دکمه «دانلود ↓» کنار هر برنامه، دانلود بی‌صدا شروع شده و تاریخچه اینجا ثبت می‌شود.</span></div>`;
+    }else if(libTab==="wl"){
+      const arr=CAT.filter(a=>WL.has(a.i));
+      h+=arr.length?arr.map(a=>item(a)).join(""):`<div class="empty">هنوز برنامه‌ای را نشان نکرده‌اید.</div>`;
+    }else{
+      h+=CAT.filter(a=>a.af).map(a=>item(a)).join("");
+    }
+  }else{
+    const P=CAT.filter(a=>pg==="games"?a.g:!a.g);
+    if(sub==="foryou"){
+      const spot=pg==="games"?P.find(x=>x.i==="p")||P[0]:P.find(x=>x.i==="zp")||P[0];
+      h=`<div class="banner">
+        <h2>${pg==="games"?"بازی‌های سالم و پرطرفدار":"Open App · فروشگاه پاک افغانستان"}</h2>
+        <p>${pg==="games"?"دریافت مستقیم آخرین نسخه پابجی، فری‌فایر، کلش و لودو بدون نیاز به گوگل‌پلی":"دانلود مستقیم برنامه‌های افغانی، لانچرها، گالری، مدیریت فایل و اپ‌های تأییدشده"}</p>
+        ${spot?`<button class="b-btn" data-open="${spot.i}">مشاهده ${esc(spot.n)} ←</button>`:""}
+      </div>`;
+      if(pg==="apps"){
+        h+=`<div class="sec">ویژه کاربران افغانستان</div><div class="car">${P.filter(a=>a.af).map(card).join("")}</div>`;
+        h+=`<div class="sec">انتقال فایل، لانچر و گالری</div><div class="car">${P.filter(a=>["مدیریت فایل","لانچر","گالری و عکس"].includes(a.d)).map(card).join("")}</div>`;
+      }
+      h+=`<div class="sec">محبوب‌ترین‌ها</div>
+      <div class="car">${[...P].sort((a,b)=>getRating(b)-getRating(a)).slice(0,8).map(card).join("")}</div>
+      <div class="sec">همه ${pg==="games"?"بازی‌ها":"برنامه‌ها"}</div>${P.map(a=>item(a)).join("")}`;
+    }else if(sub==="top"){
+      const sorted=[...P].sort((a,b)=>getRating(b)-getRating(a));
+      h=`<div class="chips">
+        <button class="chip" aria-pressed="${topf==="all"}" data-topf="all">برترین‌های رایگان</button>
+        ${pg==="apps"?`<button class="chip" aria-pressed="${topf==="af"}" data-topf="af">موردنیاز در افغانستان</button>`:""}
+      </div>`+sorted.filter(a=>topf==="all"||a.af).map((a,idx)=>item(a,idx+1)).join("");
+    }else{
+      h=[...new Set(P.map(a=>a.d))].map(c=>`<div class="sec">${c}</div><div class="car">${P.filter(a=>a.d===c).map(card).join("")}</div>`).join("");
+    }
+  }
+  $("#view").innerHTML=h;
+}
+
+let devTab="submit";
+function renderDevModal(){
+  const subs=[...PENDING,...CUSTOM_APPS.map(x=>({...x,st:"ok"}))];
+  $("#devModal").innerHTML=`
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+      <h3>پنل توسعه‌دهندگان</h3>
+      <button class="btn sm sec-btn" data-closem="devModalBg">✕</button>
+    </div>
+    <div class="seg">
+      <button class="${devTab==="submit"?"on":""}" data-dtab="submit">ثبت برنامه جدید</button>
+      <button class="${devTab==="list"?"on":""}" data-dtab="list">وضعیت ارسالی‌ها (${fa(subs.length)})</button>
+    </div>
+    ${devTab==="submit"?`
+      <input class="inp" id="dName" placeholder="نام برنامه (مثلاً: دیکشنری هزاره)">
+      <input class="inp" id="dDev" placeholder="نام توسعه‌دهنده یا استودیو">
+      <select class="inp" id="dCat">${ALL_CATS.map(c=>`<option value="${c}">${c}</option>`).join("")}</select>
+      <select class="inp" id="dType"><option value="0">نوع: برنامه کاربردی</option><option value="1">نوع: بازی</option></select>
+      <input class="inp" id="dPkg" placeholder="شناسه پکیج (com.example.app) یا لینک مستقیم .apk">
+      <input class="inp" id="dIcon" placeholder="لینک تصویر آیکن (اختیاری)">
+      <input class="inp" id="dSize" type="number" min="1" placeholder="حجم تقریبی به مگابایت (مثلاً ۲۵)">
+      <input class="inp" id="dDesc" placeholder="توضیحات کوتاه برنامه...">
+      <div class="sub" style="margin-bottom:8px">تمامی برنامه‌ها قبل از انتشار از فیلتر اخلاقی و بررسی مدیر پروژه عبور می‌کنند.</div>
+      <button class="btn" id="devSubmitBtn">ارسال برای بررسی مدیر پروژه ✓</button>
+    `:(subs.length?subs.map(s=>`<div class="row-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+        <b>${esc(s.n)}</b>
+        <span class="badge ${s.st==="ok"?"b-ok":s.st==="rej"?"b-rej":"b-pend"}">${s.st==="ok"?"منتشر شده":s.st==="rej"?"رد شده":"در انتظار تایید"}</span>
+      </div>
+      <div class="sub">${esc(s.dev)} · ${esc(s.d)} · ${fa(s.sz||25)} MB</div>
+    </div>`).join(""):`<div class="empty" style="padding:24px">هنوز برنامه‌ای ارسال نکرده‌اید.</div>`)}`;
+}
+
+let pmTab="dash";
+function renderPmModal(){
+  if(!pmUnlocked){
+    $("#pmModal").innerHTML=`
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+        <h3>ورود مدیر پروژه</h3>
+        <button class="btn sm sec-btn" data-closem="pmModalBg">✕</button>
+      </div>
+      <p class="sub" style="margin:0 0 10px">برای دسترسی به صف تایید برنامه‌ها، افزودن فوری برنامه، مدیریت نظرات و انتشار نسخه جدید رمز مدیر را وارد کنید (رمز پیش‌فرض: <b>1234</b>).</p>
+      <input class="inp" id="pmPinInp" type="password" placeholder="رمز مدیر پروژه...">
+      <button class="btn" id="pmLoginBtn">ورود به پنل مدیریت</button>`;
+    return;
+  }
+  const CAT=getCatalog(),pendOnly=PENDING.filter(x=>x.st==="pend");
+  const revEntries=Object.entries(REV).flatMap(([id,arr])=>arr.map((rv,idx)=>({id,idx,app:getAllRaw().find(x=>x.i===id)?.n||id,...rv})));
+  $("#pmModal").innerHTML=`
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px">
+      <h3>پنل مدیر پروژه</h3>
+      <button class="btn sm sec-btn" data-closem="pmModalBg">✕</button>
+    </div>
+    <div class="seg" style="flex-wrap:wrap">
+      <button class="${pmTab==="dash"?"on":""}" data-ptab="dash">آمار</button>
+      <button class="${pmTab==="queue"?"on":""}" data-ptab="queue">صف (${fa(pendOnly.length)})</button>
+      <button class="${pmTab==="add"?"on":""}" data-ptab="add">افزودن فوری</button>
+      <button class="${pmTab==="cat"?"on":""}" data-ptab="cat">کاتالوگ</button>
+      <button class="${pmTab==="rev"?"on":""}" data-ptab="rev">نظرات (${fa(revEntries.length)})</button>
+      <button class="${pmTab==="sec"?"on":""}" data-ptab="sec">تنظیمات</button>
+    </div>
+    ${pmTab==="dash"?`
+      <div class="kpi-grid">
+        <div class="kpi"><b>${fa(CAT.length)}</b><span class="sub">برنامه فعال</span></div>
+        <div class="kpi"><b>${fa(pendOnly.length)}</b><span class="sub">در انتظار تایید</span></div>
+        <div class="kpi"><b>${fa(DL.length)}</b><span class="sub">دانلود ثبت‌شده</span></div>
+        <div class="kpi"><b>${fa(revEntries.length)}</b><span class="sub">نظرات کاربران</span></div>
+      </div>
+      <button class="btn" id="pmExportHtml">انتشار و دانلود HTML با تغییرات فعلی ↓</button>
+      <button class="btn sec-btn" id="pmExportJson">خروجی پشتیبان JSON</button>
+    `:pmTab==="queue"?(pendOnly.length?pendOnly.map(p=>`<div class="row-card">
+      <b>${esc(p.n)}</b> <span class="sub">(${esc(p.d)})</span>
+      <div class="sub">توسعه‌دهنده: ${esc(p.dev)} · ${esc(p.p||p.u)}</div>
+      <div style="font-size:12px;margin:4px 0 8px">${esc(p.x)}</div>
+      <div style="display:flex;gap:8px">
+        <button class="btn sm" data-approve="${p.i}">تایید و انتشار ✓</button>
+        <button class="btn sm err-btn" style="margin:0" data-reject="${p.i}">رد کردن ✕</button>
+      </div>
+    </div>`).join(""):`<div class="empty" style="padding:24px">صف بررسی خالی است؛ همه موارد بررسی شده‌اند.</div>`):
+    pmTab==="add"?`
+      <input class="inp" id="pmName" placeholder="نام برنامه">
+      <input class="inp" id="pmDev" placeholder="نام ناشر / شرکت">
+      <select class="inp" id="pmCat">${ALL_CATS.map(c=>`<option value="${c}">${c}</option>`).join("")}</select>
+      <select class="inp" id="pmType"><option value="0">برنامه</option><option value="1">بازی</option></select>
+      <input class="inp" id="pmPkg" placeholder="شناسه پکیج گوگل‌پلی یا لینک مستقیم .apk">
+      <input class="inp" id="pmIcon" placeholder="لینک تصویر آیکن (اختیاری)">
+      <input class="inp" id="pmSize" type="number" min="1" placeholder="حجم (MB)">
+      <input class="inp" id="pmDesc" placeholder="توضیحات برنامه...">
+      <button class="btn" id="pmAddBtn">انتشار فوری در فروشگاه ✓</button>
+    `:pmTab==="cat"?`
+      <div class="sub" style="margin-bottom:6px">مخفی: ${fa(HIDE_IDS.size)} مورد · با دکمه «افغانستان» می‌توانید در بخش ویژه قرار دهید</div>
+      <div style="max-height:280px;overflow-y:auto">
+        ${getAllRaw().map(x=>`<div class="row-card" style="display:flex;align-items:center;justify-content:space-between;gap:6px">
+          <div style="min-width:0;flex:1"><b style="font-size:13px">${esc(x.n)}</b><div class="sub">${esc(x.d)}</div></div>
+          <button class="btn sm ${x.af?"":"sec-btn"}" style="margin:0" data-toggleaf="${x.i}">افغانستان</button>
+          <button class="btn sm ${HIDE_IDS.has(x.i)?"":"err-btn"}" style="margin:0" data-togglehide="${x.i}">${HIDE_IDS.has(x.i)?"نمایش":"مخفی"}</button>
+        </div>`).join("")}
+      </div>
+    `:pmTab==="rev"?(revEntries.length?`<div style="max-height:280px;overflow-y:auto">${revEntries.map(rv=>`<div class="row-card" style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+      <div style="min-width:0"><b style="font-size:13px">${esc(rv.app)} (${"★".repeat(rv.s)})</b><div class="sub">${esc(rv.tx)}</div></div>
+      <button class="btn sm err-btn" style="margin:0" data-delrev="${rv.id}:${rv.idx}">حذف</button>
+    </div>`).join("")}</div>`:`<div class="empty" style="padding:24px">هنوز نظری ثبت نشده است.</div>`):`
+      <div class="row-card">
+        <div style="display:flex;align-items:center;justify-content:space-between">
+          <div><b>فیلتر هوشمند اخلاقی</b><div class="sub">جلوگیری از جستجو، نظر و ثبت برنامه غیراخلاقی</div></div>
+          <button class="btn sm ${SAFE?"":"warn-btn"}" data-togglesafe>${SAFE?"فعال ✓":"غیرفعال"}</button>
+        </div>
+      </div>
+      <div class="row-card">
+        <b>سرور واسط دانلود واقعی (اختیاری)</b>
+        <div class="sub">آدرس Cloudflare Worker برای توقف/ادامه واقعی بایت‌به‌بایت در نسخه وب.</div>
+        <input class="inp" id="proxyInp" style="margin-top:8px" value="${esc(PROXY_URL)}" placeholder="https://proxy.example.workers.dev/?url=">
+        <button class="btn sm" id="saveProxyBtn">ذخیره آدرس سرور</button>
+      </div>
+      <div class="row-card">
+        <b>تغییر رمز مدیر پروژه</b>
+        <input class="inp" id="newPinInp" type="password" style="margin-top:8px" placeholder="رمز جدید (حداقل ۴ رقم)">
+        <button class="btn sm" id="savePinBtn">ذخیره رمز جدید</button>
+      </div>
+    `}`;
+}
+
+function setupManifest(){
+  try{
+    const iconSvg="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='r' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322D3EE'/%3E%3Cstop offset='.5' stop-color='%232563EB'/%3E%3Cstop offset='1' stop-color='%2306B6D4'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338BDF8'/%3E%3Cstop offset='1' stop-color='%230369A1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='%23020817'/%3E%3Crect x='4' y='4' width='120' height='120' rx='25' fill='%2304162F' stroke='url(%23r)' stroke-width='4'/%3E%3Cpath d='M42 32h46l8 74H34z' fill='url(%23b)'/%3E%3Cpath d='M53 33C53 13 77 13 77 33' fill='none' stroke='%23fff' stroke-width='5.5' stroke-linecap='round'/%3E%3Cpath d='M45 43h26c11 0 17 5 17 13 0 7-5 12-13 14 12 2 18 9 18 19 0 11-9 18-23 18H45z' fill='%23fff'/%3E%3Cpath d='M57 51h11c5 0 8 3 8 7s-3 6-8 6H57zM57 77h13c7 0 11 5 11 12s-4 11-11 11H57z' fill='%230284C7'/%3E%3Cpath d='M67 80h6v8h4l-7 7-7-7h4z' fill='%23fff'/%3E%3C/svg%3E";
+    const mf={name:"Open App | فروشگاه برنامه‌ها",short_name:"Open App",lang:"fa",dir:"rtl",display:"standalone",start_url:".",background_color:"#020817",theme_color:"#0284C7",icons:[{src:iconSvg,sizes:"192x192",type:"image/svg+xml"}]};
+    const link=document.createElement("link");
+    link.rel="manifest";
+    link.href=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:"application/manifest+json"}));
+    document.head.appendChild(link);
+  }catch{}
+}
+
+function exportHtml(){
+  const out=CLEAN_HTML
+    .replace("const SEED_CUSTOM = [];",`const SEED_CUSTOM = ${JSON.stringify([...SEED_CUSTOM,...CUSTOM_APPS])};`)
+    .replace("const SEED_HIDDEN = [];",`const SEED_HIDDEN = ${JSON.stringify([...HIDE_IDS])};`);
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([out],{type:"text/html;charset=utf-8"}));
+  a.download="index.html";
+  a.click();
+  toast("فایل index.html یکپارچه دانلود شد");
+}
+
+document.addEventListener("click",e=>{
+  const c=e.target.closest("[data-open],[data-nav],[data-sub],[data-cat],[data-catjump],[data-back],[data-wl],[data-share],[data-dltrack],[data-star],[data-addrev],[data-lib],[data-topf],[data-trend],[data-dev],[data-clrdev],[data-th],[data-closem],[data-dtab],[data-ptab],[data-approve],[data-reject],[data-togglehide],[data-toggleaf],[data-delrev],[data-togglesafe]");
+  if(!c)return;
+  const d=c.dataset;
+  if(d.open){opn=d.open;pickStars=5;try{history.pushState({opn},"")}catch{}render();scrollTo(0,0)}
+  else if(d.back){opn=null;render()}
+  else if(d.nav){pg=d.nav;opn=null;term="";devFilter="";$("#q").value="";render();scrollTo(0,0)}
+  else if(d.sub){sub=d.sub;topf="all";render()}
+  else if(d.cat!==undefined){cat=d.cat;render()}
+  else if(d.catjump){pg="search";opn=null;cat=d.catjump;render();scrollTo(0,0)}
+  else if(d.wl){WL.has(d.wl)?(WL.delete(d.wl),toast("از علاقه‌مندی‌ها حذف شد")):(WL.add(d.wl),toast("به علاقه‌مندی‌ها اضافه شد"));saveState();render()}
+  else if(d.share){
+    const a=getCatalog().find(x=>x.i===d.share);if(!a)return;
+    const txt=`${a.n} - دانلود مستقیم از Open App: ${dlUrl(a)}`;
+    if(navigator.share)navigator.share({title:a.n,text:txt}).catch(()=>{});
+    else if(navigator.clipboard){navigator.clipboard.writeText(txt);toast("لینک دانلود مستقیم کپی شد")}
+  }
+  else if(d.dltrack){
+    if(DL_PROG&&DL_PROG.id===d.dltrack&&DL_PROG.done){handleInAppInstall();return}
+    if(DL_PROG&&DL_PROG.id===d.dltrack&&DL_PROG.paused){togglePauseDl();return}
+    const a=getCatalog().find(x=>x.i===d.dltrack);if(!a)return;
+    DL=[d.dltrack,...DL.filter(x=>x!==d.dltrack)].slice(0,30);
+    saveState();
+    beginDownload(a);
+  }
+  else if(d.star){pickStars=+d.star;document.querySelectorAll("#starsPick button").forEach(b=>b.classList.toggle("on",+b.dataset.star<=pickStars))}
+  else if(d.addrev){
+    const tx=($("#revTxt").value||"").trim();
+    if(!tx){toast("لطفاً متن نظر را بنویسید");return}
+    if(SAFE&&!isCleanText(tx)){toast("نظر شما حاوی کلمات غیراخلاقی است و ثبت نشد");return}
+    REV[d.addrev]=[{s:pickStars,tx,dt:"هم‌اکنون"},...(REV[d.addrev]||[])];
+    saveState();toast("نظر شما ثبت شد");render();
+  }
+  else if(d.lib){libTab=d.lib;render()}
+  else if(d.topf){topf=d.topf;render()}
+  else if(d.trend){term=d.trend;$("#q").value=term;render()}
+  else if(d.dev){devFilter=d.dev;opn=null;render();scrollTo(0,0)}
+  else if(d.clrdev){devFilter="";render()}
+  else if(d.th){THEME=d.th;saveState();applyTheme()}
+  else if(d.closem){$("#"+d.closem).classList.remove("on")}
+  else if(d.dtab){devTab=d.dtab;renderDevModal()}
+  else if(d.ptab){pmTab=d.ptab;renderPmModal()}
+  else if(d.approve){
+    const idx=PENDING.findIndex(x=>x.i===d.approve);
+    if(idx>-1){
+      const itemApp={...PENDING[idx]};delete itemApp.st;
+      CUSTOM_APPS.unshift(itemApp);PENDING.splice(idx,1);
+      saveState();toast(`«${itemApp.n}» در فروشگاه منتشر شد ✓`);
+      renderPmModal();render();
+    }
+  }
+  else if(d.reject){
+    const idx=PENDING.findIndex(x=>x.i===d.reject);
+    if(idx>-1){PENDING[idx].st="rej";saveState();toast("درخواست رد شد");renderPmModal()}
+  }
+  else if(d.togglehide){
+    HIDE_IDS.has(d.togglehide)?HIDE_IDS.delete(d.togglehide):HIDE_IDS.add(d.togglehide);
+    saveState();renderPmModal();render();
+  }
+  else if(d.toggleaf){
+    AF_ADD.has(d.toggleaf)?AF_ADD.delete(d.toggleaf):AF_ADD.add(d.toggleaf);
+    saveState();renderPmModal();render();
+  }
+  else if(d.delrev){
+    const [id,idx]=d.delrev.split(":");
+    if(REV[id]){REV[id].splice(+idx,1);if(!REV[id].length)delete REV[id];saveState();toast("نظر حذف شد");renderPmModal();render()}
+  }
+  else if(d.togglesafe){
+    SAFE=!SAFE;saveState();applyTheme();renderPmModal();render();
+    toast(SAFE?"فیلتر اخلاقی فعال شد ✓":"فیلتر اخلاقی غیرفعال شد");
+  }
+});
+
+document.addEventListener("click",e=>{
+  if(e.target.id==="devSubmitBtn"||e.target.id==="pmAddBtn"){
+    const isPm=e.target.id==="pmAddBtn",p=isPm?"pm":"d";
+    const n=($("#"+p+"Name").value||"").trim(),dev=($("#"+p+"Dev").value||"").trim(),catV=$("#"+p+"Cat").value,g=+$("#"+p+"Type").value,pkg=($("#"+p+"Pkg").value||"").trim(),ic=($("#"+p+"Icon").value||"").trim(),sz=Math.max(1,+($("#"+p+"Size").value||25)),x=($("#"+p+"Desc").value||"").trim();
+    if(!n||!dev||!pkg||!x){toast("لطفاً تمام فیلدهای ضروری را پر کنید");return}
+    if(!isCleanText(n+" "+x+" "+pkg)){toast("⚠️ ثبت برنامه با محتوای غیراخلاقی مجاز نیست");return}
+    const obj={i:"c_"+Date.now(),n,d:catV,c:"0284C7",r:4.7,sz,dl:"+۱۰ هزار",af:1,dev,x};
+    if(ic)obj.ic=ic;
+    if(g)obj.g=1;
+    if(/^https?:\/\//i.test(pkg))obj.u=pkg; else obj.p=pkg;
+    if(isPm){
+      CUSTOM_APPS.unshift(obj);saveState();
+      toast(`«${n}» مستقیم منتشر شد ✓`);
+      pmTab="cat";renderPmModal();render();
+    }else{
+      obj.st="pend";PENDING.unshift(obj);saveState();
+      toast("برنامه برای تایید مدیر پروژه ارسال شد ✓");
+      devTab="list";renderDevModal();
+    }
+  }
+  else if(e.target.id==="pmLoginBtn"){
+    if(($("#pmPinInp").value||"")===PM_PIN){pmUnlocked=true;renderPmModal()}
+    else toast("رمز مدیر پروژه اشتباه است");
+  }
+  else if(e.target.id==="savePinBtn"){
+    const np=($("#newPinInp").value||"").trim();
+    if(np.length<4){toast("رمز باید حداقل ۴ کاراکتر باشد");return}
+    PM_PIN=np;saveState();toast("رمز جدید ذخیره شد ✓");$("#newPinInp").value="";
+  }
+  else if(e.target.id==="saveProxyBtn"){
+    PROXY_URL=($("#proxyInp").value||"").trim();
+    saveState();toast(PROXY_URL?"آدرس سرور واسط ذخیره شد ✓":"آدرس سرور واسط پاک شد");
+  }
+  else if(e.target.id==="pmExportHtml")exportHtml();
+  else if(e.target.id==="pmExportJson"){
+    const data={custom:CUSTOM_APPS,pending:PENDING,hidden:[...HIDE_IDS],reviews:REV};
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+    a.download="open-app-backup.json";a.click();toast("فایل پشتیبان JSON دانلود شد");
+  }
+});
+
+$("#q").addEventListener("input",e=>{term=e.target.value.trim();opn=null;devFilter="";render()});
+$("#clrQ").addEventListener("click",()=>{term="";$("#q").value="";$("#q").focus();render()});
+$("#dlPauseBtn").addEventListener("click",togglePauseDl);
+$("#dlInstallBtn").addEventListener("click",handleInAppInstall);
+$("#dlCancelBtn").addEventListener("click",cancelDl);
+$("#dlChromeHelp").addEventListener("click",()=>{
+  if(!checkNet()){showMsg("اتصال اینترنت قطع است","لطفاً ابتدا اینترنت خود را روشن کنید.");return}
+  showNativeRequiredNotice(DL_PROG?DL_PROG.rawUrl:"");
+});
+$("#menuBtn").addEventListener("click",()=>$("#modalBg").classList.add("on"));
+$("#closeModalBtn").addEventListener("click",()=>$("#modalBg").classList.remove("on"));
+$("#openDevBtn").addEventListener("click",()=>{$("#modalBg").classList.remove("on");renderDevModal();$("#devModalBg").classList.add("on")});
+$("#openPmBtn").addEventListener("click",()=>{$("#modalBg").classList.remove("on");renderPmModal();$("#pmModalBg").classList.add("on")});
+["modalBg","devModalBg","pmModalBg","msgModalBg"].forEach(id=>$("#"+id).addEventListener("click",e=>{if(e.target===$("#"+id))$("#"+id).classList.remove("on")}));
+$("#clearLibBtn").addEventListener("click",()=>{WL.clear();DL=[];REV={};saveState();$("#modalBg").classList.remove("on");toast("تاریخچه و نظرات پاک شد");render()});
+$("#guideBtn").addEventListener("click",()=>showMsg("نسخه مستقل Open App","این نسخه با WebView بومی اندروید اجرا می‌شود؛ دانلودها در مدیریت دانلود اندروید انجام می‌شوند و نصب از طریق نصب‌کننده رسمی سیستم با تأیید کاربر باز می‌شود."));
+$("#dlHtmlBtn").addEventListener("click",exportHtml);
+
+window.addEventListener("popstate",()=>{if(opn){opn=null;render()}});
+window.addEventListener("online",()=>{checkNet();toast("اتصال اینترنت برقرار شد ✓")});
+window.addEventListener("offline",()=>{checkNet();toast("اتصال اینترنت قطع شد")});
+
+window.addEventListener("DOMContentLoaded",()=>{
+  CLEAN_HTML="<!DOCTYPE html>\n"+document.documentElement.outerHTML;
+  loadState();
+  applyTheme();
+  checkNet();
+  setupManifest();
+  render();
+});
+</script>
+</body>
+</html>
