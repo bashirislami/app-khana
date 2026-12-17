@@ -11,6 +11,7 @@ function isAdmin(request, env) {
   return !!env.ADMIN_TOKEN && token === env.ADMIN_TOKEN;
 }
 function safeId(value) { return /^[a-zA-Z0-9_-]{1,100}$/.test(value); }
+function safeObjectKey(value) { return /^[a-zA-Z0-9._/-]{1,300}$/.test(value) && !String(value).split("/").includes(".."); }
 function appRecord(row) {
   return {
     id: row.id, name: row.name, developer: row.developer, category: row.category,
@@ -118,7 +119,7 @@ async function admin(request, env, path) {
   }
   if (path === "/api/v1/admin/versions" && request.method === "POST") {
     const b = await request.json().catch(() => null);
-    if (!b || !safeId(b.id) || !safeId(b.app_id) || !safeId(b.object_key) || !Number.isInteger(Number(b.version_code))) return fail("Invalid version fields");
+    if (!b || !safeId(b.id) || !safeId(b.app_id) || !safeObjectKey(b.object_key) || !Number.isInteger(Number(b.version_code))) return fail("Invalid version fields");
     await env.DB.prepare("INSERT INTO app_versions (id,app_id,version_name,version_code,object_key,size_bytes,sha256,min_sdk,status) VALUES (?,?,?,?,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET version_name=excluded.version_name,version_code=excluded.version_code,object_key=excluded.object_key,size_bytes=excluded.size_bytes,sha256=excluded.sha256,min_sdk=excluded.min_sdk,status=excluded.status")
       .bind(b.id,b.app_id,cleanText(b.version_name,40),Number(b.version_code),b.object_key,Number(b.size_bytes || 0),cleanText(b.sha256,64),Number(b.min_sdk || 23),b.status === "published" ? "published" : "draft").run();
     return json({ ok: true, id: b.id }, 201);
