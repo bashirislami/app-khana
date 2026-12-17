@@ -28,6 +28,8 @@ The Android app remains a native WebView shell with the existing UI preserved. A
 - `POST /api/v1/events` with `{ "type":"impression|click|download", "id":"..." }`
 - `GET|HEAD /download/{app_id}/{version_id}` — APK response supports byte ranges for resumable clients.
 - Admin endpoints require `Authorization: Bearer ADMIN_TOKEN`:
+  - `GET /api/v1/admin/analytics` — ad CTR and 30-day app download totals.
+  - `GET /api/v1/admin/ads` — campaign list and status.
   - `POST /api/v1/admin/apps`
   - `POST /api/v1/admin/versions`
   - `POST /api/v1/admin/ads`
