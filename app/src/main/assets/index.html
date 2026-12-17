@@ -65,7 +65,7 @@ header{position:sticky;top:0;background:var(--bg);z-index:5;padding:10px 14px 0}
 .banner{margin:8px 14px 4px;border-radius:18px;padding:16px;background:linear-gradient(135deg,#0284C7,#1D4ED8);color:#fff}
 .banner h2{margin:0 0 4px;font-size:18px}
 .banner p{margin:0 0 12px;font-size:13px;opacity:.92}
-.banner .b-btn{background:#fff;color:#0369A1;border:0;border-radius:999px;padding:7px 16px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}
+.banner .b-btn{background:#fff;color:#0369A1;border:0;border-radius:999px;padding:7px 16px;font-family:inherit;font-weight:700;font-size:13px;cursor:pointer}.sponsored{position:relative}.ad-label{position:absolute;top:10px;left:12px;font-size:10px;border:1px solid currentColor;border-radius:5px;padding:1px 6px;opacity:.85}.sponsored img{width:100%;max-height:118px;object-fit:cover;border-radius:12px;margin:8px 0}.sponsored .b-btn{margin-top:3px}
 .det{padding:6px 14px 20px}
 .det-top{display:flex;align-items:center;justify-content:space-between;padding:4px 6px}
 .ic-btn{background:none;border:0;color:var(--ink);cursor:pointer;padding:8px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center}
@@ -411,6 +411,7 @@ function icon(a){
 
 let WL=new Set(),DL=[],REV={},THEME="auto",SAFE=true,PROXY_URL="";
 let CUSTOM_APPS=[],PENDING=[],HIDE_IDS=new Set(SEED_HIDDEN),AF_ADD=new Set(),PM_PIN="1234",pmUnlocked=false;
+let API_BASE=localStorage.getItem("apphouse_api")||"",REMOTE_APPS=[],REMOTE_ADS=[];
 let pg="apps",sub="foryou",topf="all",term="",opn=null,cat="",libTab="dl",devFilter="",pickStars=5,CLEAN_HTML="";
 let DL_PROG=null,dlTimer=null,dlAbort=null;
 
@@ -427,6 +428,7 @@ function loadState(){
     SAFE=localStorage.getItem("apphouse_safe")!=="0";
     PM_PIN=localStorage.getItem("apphouse_pin")||"1234";
     PROXY_URL=localStorage.getItem("apphouse_proxy")||"";
+    API_BASE=localStorage.getItem("apphouse_api")||"";
   }catch{}
 }
 function saveState(){
@@ -442,12 +444,13 @@ function saveState(){
     localStorage.setItem("apphouse_safe",SAFE?"1":"0");
     localStorage.setItem("apphouse_pin",PM_PIN);
     localStorage.setItem("apphouse_proxy",PROXY_URL);
+    localStorage.setItem("apphouse_api",API_BASE);
   }catch{}
 }
 
 function getAllRaw(){
   const map=new Map();
-  [...A,...SEED_CUSTOM,...CUSTOM_APPS].forEach(x=>{
+  [...A,...SEED_CUSTOM,...CUSTOM_APPS,...REMOTE_APPS].forEach(x=>{
     const itemCopy={...x};
     if(AF_ADD.has(itemCopy.i))itemCopy.af=1;
     map.set(itemCopy.i,itemCopy);
@@ -457,6 +460,34 @@ function getAllRaw(){
 function getCatalog(){
   return getAllRaw().filter(x=>!HIDE_IDS.has(x.i)&&(!SAFE||isCleanText(x.n+x.x+x.d)));
 }
+function apiPath(path){return API_BASE.replace(/\\/+$/,"")+path}
+async function postApiEvent(type,id){
+  if(!API_BASE||!id)return;
+  try{await fetch(apiPath("/api/v1/events"),{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({type,id})})}catch{}
+}
+function remoteAdMarkup(){
+  const a=REMOTE_ADS[0];if(!a)return "";
+  return `<div class="banner sponsored"><span class="ad-label">تبلیغ</span><h2>${esc(a.title)}</h2>${a.image_url?`<img src="${esc(a.image_url)}" alt="">`:""}<p>${esc(a.body||"")}</p><button class="b-btn" data-ad-click="${esc(a.id)}" data-ad-url="${esc(a.click_url)}">${esc(a.button_text||"مشاهده")} ←</button></div>`;
+}
+async function syncMarketplace(){
+  if(!API_BASE)return;
+  try{
+    const [appsRes,adsRes]=await Promise.all([
+      fetch(apiPath("/api/v1/apps?limit=100")),
+      fetch(apiPath("/api/v1/ads?slot=home_top"))
+    ]);
+    if(appsRes.ok){
+      const data=await appsRes.json();
+      REMOTE_APPS=(data.apps||[]).map(x=>({i:"srv_"+x.id,_remote:true,_remoteId:x.id,n:x.name,d:x.category,p:x.package_name,dev:x.developer||"ناشر رسمی",x:x.description||"",ic:x.icon_url||"",u:x.download_url?apiPath(x.download_url):"",sz:x.size_bytes?Math.round(x.size_bytes/1048576):0,r:x.rating||4.5,dl:x.downloads||0,g:x.game?1:0,af:0}));
+    }
+    if(adsRes.ok){
+      const data=await adsRes.json();REMOTE_ADS=data.ads||[];
+      REMOTE_ADS.forEach(a=>postApiEvent("impression",a.id));
+    }
+    render();
+  }catch(e){/* keep the bundled catalog available when offline */}
+}
+
 
 function applyTheme(){
   if(THEME==="auto")document.documentElement.removeAttribute("data-theme");
@@ -767,6 +798,7 @@ function render(){
       h=[...new Set(P.map(a=>a.d))].map(c=>`<div class="sec">${c}</div><div class="car">${P.filter(a=>a.d===c).map(card).join("")}</div>`).join("");
     }
   }
+  if(!opn&&!term&&!devFilter&&(pg==="apps"||pg==="games"))h=remoteAdMarkup()+h;
   $("#view").innerHTML=h;
 }
 
@@ -878,6 +910,12 @@ function renderPmModal(){
         </div>
       </div>
       <div class="row-card">
+        <b>اتصال به سرور مرکزی فروشگاه</b>
+        <div class="sub">آدرس Cloudflare Worker برای همگام‌سازی برنامه‌ها، تبلیغات و آمار دانلود.</div>
+        <input class="inp" id="apiBaseInp" style="margin-top:8px" value="${esc(API_BASE)}" placeholder="https://openapp-api.workers.dev">
+        <button class="btn sm" id="saveApiBaseBtn">اتصال و همگام‌سازی</button>
+      </div>
+      <div class="row-card">
         <b>سرور واسط دانلود واقعی (اختیاری)</b>
         <div class="sub">آدرس Cloudflare Worker برای توقف/ادامه واقعی بایت‌به‌بایت در نسخه وب.</div>
         <input class="inp" id="proxyInp" style="margin-top:8px" value="${esc(PROXY_URL)}" placeholder="https://proxy.example.workers.dev/?url=">
@@ -914,6 +952,8 @@ function exportHtml(){
 }
 
 document.addEventListener("click",e=>{
+  const ad=e.target.closest("[data-ad-click]");
+  if(ad){const id=ad.dataset.adClick,url=ad.dataset.adUrl;postApiEvent("click",id);if(window.OpenAppNative&&window.OpenAppNative.openExternal)window.OpenAppNative.openExternal(url);else showMsg("باز کردن تبلیغ","برای باز کردن پیوند تبلیغ، نسخه مستقل اندروید را اجرا کنید.");return;}
   const c=e.target.closest("[data-open],[data-nav],[data-sub],[data-cat],[data-catjump],[data-back],[data-wl],[data-share],[data-dltrack],[data-star],[data-addrev],[data-lib],[data-topf],[data-trend],[data-dev],[data-clrdev],[data-th],[data-closem],[data-dtab],[data-ptab],[data-approve],[data-reject],[data-togglehide],[data-toggleaf],[data-delrev],[data-togglesafe]");
   if(!c)return;
   const d=c.dataset;
@@ -936,6 +976,7 @@ document.addEventListener("click",e=>{
     const a=getCatalog().find(x=>x.i===d.dltrack);if(!a)return;
     DL=[d.dltrack,...DL.filter(x=>x!==d.dltrack)].slice(0,30);
     saveState();
+    if(a._remote)postApiEvent("download",a._remoteId);
     beginDownload(a);
   }
   else if(d.star){pickStars=+d.star;document.querySelectorAll("#starsPick button").forEach(b=>b.classList.toggle("on",+b.dataset.star<=pickStars))}
@@ -1015,6 +1056,12 @@ document.addEventListener("click",e=>{
     if(np.length<4){toast("رمز باید حداقل ۴ کاراکتر باشد");return}
     PM_PIN=np;saveState();toast("رمز جدید ذخیره شد ✓");$("#newPinInp").value="";
   }
+  else if(e.target.id==="saveApiBaseBtn"){
+    API_BASE=($("#apiBaseInp").value||"").trim().replace(/\\/+$/,"");
+    localStorage.setItem("apphouse_api",API_BASE);
+    REMOTE_APPS=[];REMOTE_ADS=[];
+    if(API_BASE){toast("اتصال سرور ذخیره شد؛ همگام‌سازی آغاز شد");syncMarketplace()}else{toast("اتصال سرور پاک شد");render()}
+  }
   else if(e.target.id==="saveProxyBtn"){
     PROXY_URL=($("#proxyInp").value||"").trim();
     saveState();toast(PROXY_URL?"آدرس سرور واسط ذخیره شد ✓":"آدرس سرور واسط پاک شد");
@@ -1057,6 +1104,7 @@ window.addEventListener("DOMContentLoaded",()=>{
   checkNet();
   setupManifest();
   render();
+  if(API_BASE)syncMarketplace();
 });
 </script>
 </body>
