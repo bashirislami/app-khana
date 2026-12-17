@@ -513,6 +513,7 @@ window.onNativeDlProgress=function(pct,loadedMb,totalMb,remSec,done){
   DL_PROG.done=!!done;
   if(done){
     DL_PROG.paused=false;
+    if(DL_PROG._remoteId&&!DL_PROG._tracked){DL_PROG._tracked=true;postApiEvent("download",DL_PROG._remoteId)}
     toast(`دانلود «${DL_PROG.name}» تکمیل شد ✓`);
   }
   updateDlBar();
@@ -976,7 +977,6 @@ document.addEventListener("click",e=>{
     const a=getCatalog().find(x=>x.i===d.dltrack);if(!a)return;
     DL=[d.dltrack,...DL.filter(x=>x!==d.dltrack)].slice(0,30);
     saveState();
-    if(a._remote)postApiEvent("download",a._remoteId);
     beginDownload(a);
   }
   else if(d.star){pickStars=+d.star;document.querySelectorAll("#starsPick button").forEach(b=>b.classList.toggle("on",+b.dataset.star<=pickStars))}
