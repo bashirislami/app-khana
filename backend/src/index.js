@@ -72,7 +72,10 @@ async function download(request, env, appId, versionId) {
   const row = await env.DB.prepare("SELECT v.*, a.name, a.package_name FROM app_versions v JOIN apps a ON a.id=v.app_id WHERE a.id=? AND v.id=? AND a.status='published' AND v.status='published'")
     .bind(appId, versionId).first();
   if (!row) return fail("APK not found", 404);
-  const object = await env.APKS.get(row.object_key, request.headers.get("range") ? { range: parseRange(request.headers.get("range"), row.size_bytes) } : {});
+  const rangeHeader = request.headers.get("range");
+  const parsedRange = rangeHeader ? parseRange(rangeHeader, row.size_bytes) : null;
+  if (rangeHeader && parsedRange === false) return new Response(null, { status: 416, headers: { ...cors, "content-range": `bytes */${row.size_bytes}`, "accept-ranges": "bytes" } });
+  const object = await env.APKS.get(row.object_key, parsedRange ? { range: parsedRange } : {});
   if (!object) return fail("APK file missing from storage", 404);
   const headers = new Headers(cors);
   headers.set("content-type", "application/vnd.android.package-archive");
@@ -90,10 +93,10 @@ async function download(request, env, appId, versionId) {
 }
 function parseRange(value, size) {
   const m = /^bytes=(\d*)-(\d*)$/.exec(value || "");
-  if (!m || !size) return undefined;
+  if (!m || !size) return false;
   let start = m[1] ? Number(m[1]) : Math.max(0, size - Number(m[2] || 0));
   let end = m[2] && m[1] ? Number(m[2]) : size - 1;
-  if (start >= size || end < start) return undefined;
+  if (start >= size || end < start) return false;
   end = Math.min(end, size - 1);
   return { offset: start, length: end - start + 1 };
 }
